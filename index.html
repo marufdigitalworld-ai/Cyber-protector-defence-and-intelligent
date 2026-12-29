@@ -1,1382 +1,349 @@
 <!DOCTYPE html>
-<html lang="bn" data-theme="dark">
+<html lang="bn" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>সুরক্ষা শিল্ড প্রো (Shurokkha Shield Pro) — অ্যাডভান্সড সাইবার নিরাপত্তা স্যুট</title>
-  <meta name="description" content="১০০% লোকাল ও প্রাইভেসি-ফার্স্ট অ্যাডভান্সড বাংলা ডিফেন্সিভ সাইবার নিরাপত্তা স্যুট।" />
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <title>সুরক্ষা শিল্ড MASTER PRO | Global Cyber Defence</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdnjs.cloudflare.com https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://*.fbcdn.net; connect-src 'self' https://api.pwnedpasswords.com https://*.googleapis.com https://*.firebaseio.com https://identitytoolkit.googleapis.com; frame-src 'self' https://*.firebaseapp.com https://accounts.google.com https://www.facebook.com;" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="theme-color" content="#090d16" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
   <style>
-    :root, [data-theme="dark"] {
-      --background: #0f172a;
-      --foreground: #f8fafc;
-      --card: #1e293b;
-      --border: #334155;
-      --card-border: #334155;
-      --muted-foreground: #94a3b8;
-      --primary: #3b82f6;
-      --primary-foreground: #ffffff;
-      --success: #22c55e;
-      --warning: #f59e0b;
-      --error: #ef4444;
-      --accent: #38bdf8;
+    :root {
+      --bg: #090d16; --card: #111827; --text: #f3f4f6; --muted: #9ca3af;
+      --accent: #3b82f6; --danger: #ef4444; --warning: #f59e0b; --safe: #10b981; --border: #1f2937;
     }
-    [data-theme="light"] {
-      --background: #f1f5f9;
-      --foreground: #0f172a;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --card-border: #e2e8f0;
-      --muted-foreground: #475569;
-      --primary: #2563eb;
-      --primary-foreground: #ffffff;
-      --success: #16a34a;
-      --warning: #d97706;
-      --error: #dc2626;
-      --accent: #0284c7;
-    }
-    html, body { min-height: 100%; transition: background-color 0.2s ease, color 0.2s ease; }
-    .tab-btn {
-      transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
-      border-bottom: 2px solid transparent;
-    }
-    .tab-btn[aria-selected="true"] {
-      color: var(--primary);
-      border-bottom-color: var(--primary);
-      font-weight: 600;
-    }
-    .tab-btn:hover:not([aria-selected="true"]) {
-      color: var(--foreground);
-      background-color: color-mix(in srgb, var(--foreground) 5%, transparent);
-    }
-    .panel-anim { animation: panelIn 0.18s ease-out; }
-    @keyframes panelIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .badge-safe { background-color: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success); border: 1px solid color-mix(in srgb, var(--success) 30%, transparent); }
-    .badge-warn { background-color: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning); border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent); }
-    .badge-danger { background-color: color-mix(in srgb, var(--error) 15%, transparent); color: var(--error); border: 1px solid color-mix(in srgb, var(--error) 35%, transparent); }
-    .badge-info { background-color: color-mix(in srgb, var(--primary) 13%, transparent); color: var(--primary); border: 1px solid color-mix(in srgb, var(--primary) 28%, transparent); }
-    .card-surface { background-color: var(--card); border: 1px solid var(--border); }
-    .sub-surface { background-color: color-mix(in srgb, var(--foreground) 4%, transparent); border: 1px solid var(--card-border); }
-    .interactive-card { transition: border-color 0.16s ease, transform 0.16s ease; }
-    .interactive-card:hover { border-color: color-mix(in srgb, var(--primary) 45%, var(--border)); transform: translateY(-1px); }
-    .mono-scroll { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
-    .input-base { background-color: var(--background); color: var(--foreground); border: 1px solid var(--border); transition: border-color 0.15s ease, box-shadow 0.15s ease; }
-    .input-base:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent); }
-    .btn-primary { background-color: var(--primary); color: var(--primary-foreground); transition: opacity 0.15s ease, transform 0.1s ease; }
-    .btn-primary:hover { opacity: 0.92; }
-    .btn-primary:active { transform: scale(0.99); }
-    .btn-secondary { background-color: color-mix(in srgb, var(--foreground) 6%, transparent); color: var(--foreground); border: 1px solid var(--border); transition: background-color 0.15s ease; }
-    .btn-secondary:hover { background-color: color-mix(in srgb, var(--foreground) 11%, transparent); }
-    .progress-track { background-color: color-mix(in srgb, var(--foreground) 10%, transparent); }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    body.light { --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #475569; --border: #e2e8f0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Hind Siliguri', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding-bottom: 40px; }
+    #authGate { position: fixed; inset: 0; background: var(--bg); z-index: 999; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .auth-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; max-width: 420px; width: 100%; padding: 26px 20px; text-align: center; }
+    .auth-btn { width: 100%; padding: 11px; margin-top: 10px; border-radius: 10px; border: 1px solid var(--border); font-weight: 700; cursor: pointer; }
+    .btn-google { background: #fff; color: #111827; }
+    .btn-facebook { background: #1877f2; color: #fff; border-color: #1877f2; }
+    .btn-bio { background: #10b981; color: #fff; border-color: #10b981; }
+    .btn-demo { background: transparent; color: var(--muted); font-size: 0.85rem; margin-top: 12px; }
+    header { background: var(--card); border-bottom: 1px solid var(--border); padding: 12px 16px; position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 1.08rem; }
+    .badge { background: linear-gradient(90deg, #3b82f6, #8b5cf6); color: #fff; font-size: 0.68rem; padding: 2px 7px; border-radius: 6px; }
+    .controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    select, button, input, textarea { font-family: inherit; font-size: 0.93rem; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); padding: 8px 11px; }
+    button { cursor: pointer; background: var(--accent); color: #fff; border: none; font-weight: 600; }
+    button.secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    button.danger { background: var(--danger); }
+    nav { display: flex; overflow-x: auto; gap: 6px; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--border); }
+    nav button { white-space: nowrap; background: transparent; color: var(--muted); border: 1px solid transparent; padding: 6px 11px; }
+    nav button.active { background: rgba(59,130,246,0.15); color: var(--accent); border-color: var(--accent); }
+    main { max-width: 920px; margin: 16px auto; padding: 0 14px; display: none; }
+    .panel { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .panel.active { display: block; }
+    h2 { font-size: 1.2rem; margin-bottom: 8px; }
+    p.desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+    input[type="text"], input[type="password"], textarea, select.full { width: 100%; margin-bottom: 10px; }
+    textarea { min-height: 100px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .result-box { margin-top: 12px; padding: 14px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); display: none; }
+    .risk-badge { display: inline-block; padding: 4px 10px; border-radius: 20px; font-weight: 700; font-size: 0.85rem; margin-bottom: 8px; }
+    .risk-safe { background: rgba(16,185,129,0.2); color: var(--safe); }
+    .risk-warn { background: rgba(245,158,11,0.2); color: var(--warning); }
+    .risk-high { background: rgba(239,68,68,0.2); color: var(--danger); }
+    ul.reasons { margin: 8px 0 0 18px; font-size: 0.92rem; line-height: 1.7; }
+    .status-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; font-size: 0.78rem; }
+    .pill { background: rgba(16,185,129,0.12); color: var(--safe); padding: 4px 9px; border-radius: 20px; border: 1px solid rgba(16,185,129,0.3); }
+    .helpline-card { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-top: 10px; }
+    .helpline-card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+    #qr-reader { width: 100%; max-width: 340px; margin: 10px auto; border-radius: 10px; overflow: hidden; }
+    #qr-output { margin: 12px auto 0; background: #fff; padding: 12px; border-radius: 10px; width: fit-content; display: none; }
+    .history-item { padding: 8px; border-bottom: 1px solid var(--border); font-size: 0.86rem; word-break: break-all; }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div class="min-h-screen flex flex-col">
-    <!-- Top Header -->
-    <header class="sticky top-0 z-30 border-b border-[var(--border)] bg-[var(--card)]">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6">
-        <div class="flex items-center justify-between gap-2 py-3">
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="shrink-0 w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary);" aria-hidden="true">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                <path d="m9 12 2 2 4-4"/>
-              </svg>
-            </div>
-            <div class="min-w-0">
-              <div class="font-semibold text-base leading-tight truncate flex items-center gap-1.5">
-                সুরক্ষা শিল্ড <span class="badge-info text-xs px-1.5 py-0.5 rounded font-semibold">PRO</span>
-              </div>
-              <div class="text-xs text-[var(--muted-foreground)] truncate">১০০% লোকাল · ডিফেন্সিভ সাইবার নিরাপত্তা স্যুট</div>
-            </div>
-          </div>
+<body>
 
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="theme-toggle-btn" type="button" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs" title="থিম পরিবর্তন করুন" aria-label="থিম পরিবর্তন করুন">
-              লাইট
-            </button>
-            <button id="header-score-btn" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs hover:border-[var(--primary)] transition-colors" title="সুরক্ষা চেকলিস্ট খুলুন">
-              <span class="text-[var(--muted-foreground)] hidden sm:inline">স্কোর:</span>
-              <span id="header-score-val" class="font-semibold tabular-nums text-[var(--primary)]">০%</span>
-            </button>
-          </div>
-        </div>
+<div id="authGate">
+  <div class="auth-card">
+    <div style="font-size:2.2rem;">🛡️</div>
+    <h2>সুরক্ষা শিল্ড <span class="badge">MASTER PRO</span></h2>
+    <p class="desc">সুরক্ষিত প্রবেশের জন্য Google, Facebook অথবা বায়োমেট্রিক লক ব্যবহার করুন।</p>
+    <button id="googleLoginBtn" class="auth-btn btn-google">🔵 Google দিয়ে প্রবেশ করুন</button>
+    <button id="facebookLoginBtn" class="auth-btn btn-facebook">📘 Facebook দিয়ে প্রবেশ করুন</button>
+    <button id="bioLoginBtn" class="auth-btn btn-bio">👆 বায়োমেট্রিক চেক</button>
+    <p id="authStatus" style="margin-top:10px; font-size:0.84rem; color:var(--warning);"></p>
+    <button id="localPreviewBtn" class="auth-btn btn-demo">টেস্টিং মোড (ডেমো ভিউ)</button>
+  </div>
+</div>
 
-        <!-- Tab Navigation -->
-        <nav aria-label="প্রধান মডিউলসমূহ" class="flex gap-1 overflow-x-auto no-scrollbar -mb-px">
-          <button type="button" role="tab" aria-selected="true" data-tab="overview" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm text-[var(--muted-foreground)]">হোম</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="phishing" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm text-[var(--muted-foreground)]">ফিশিং ও স্ক্যাম</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="logs" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm text-[var(--muted-foreground)]">লগ মনিটর</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="guard" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm text-[var(--muted-foreground)]">পাসওয়ার্ড ও কোড</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="awareness" class="tab-btn whitespace-nowrap px-3.5 py-2.5 text-sm text-[var(--muted-foreground)]">সচেতনতা ও কুইজ</button>
-        </nav>
-      </div>
-    </header>
+<header>
+  <div class="brand"><span>🛡️</span><span>সুরক্ষা শিল্ড</span><span class="badge">MASTER PRO</span></div>
+  <div class="controls">
+    <span id="userLabel" style="font-size:0.8rem; color:var(--safe);"></span>
+    <select id="langSelect"><option value="bn">বাংলা</option><option value="en">English</option><option value="ar">العربية</option></select>
+    <button class="secondary" id="themeBtn">☀️</button>
+    <button class="danger" id="logoutBtn" style="display:none; padding:6px 10px; font-size:0.8rem;">লগআউট</button>
+  </div>
+</header>
 
-    <!-- Toast Notification -->
-    <div id="toast" role="status" aria-live="polite" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-lg text-xs font-medium shadow-lg" style="background-color: var(--foreground); color: var(--background);"></div>
+<nav id="mainNav" style="display:none;">
+  <button class="active" data-tab="phishing">ফিশিং স্ক্যানার</button>
+  <button data-tab="qr">QR প্রটেক্টর</button>
+  <button data-tab="footprint">ডিজিটাল ফুটপ্রিন্ট</button>
+  <button data-tab="pass">পাসওয়ার্ড ও কোড</button>
+  <button data-tab="logs">SSH লগ</button>
+  <button data-tab="helpline">হেল্পলাইন</button>
+  <button data-tab="history">হিস্ট্রি</button>
+</nav>
 
-    <!-- Main Content -->
-    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
-
-      <!-- ============ TAB 1: OVERVIEW ============ -->
-      <section id="panel-overview" class="panel-anim space-y-6">
-        <div class="card-surface rounded-xl p-5 sm:p-6">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div class="space-y-2 max-w-2xl">
-              <h1 class="text-xl sm:text-2xl font-bold tracking-tight">নিরাপদ ডিজিটাল জীবনের ৪টি প্রতিরক্ষা স্তম্ভ</h1>
-              <p class="text-sm text-[var(--muted-foreground)] leading-relaxed">
-                কোনো সফটওয়্যারই এককভাবে শতভাগ অজেয় নয়; তবে একাধিক স্তরের নিরাপত্তা (Defense-in-Depth), সঠিক পর্যবেক্ষণ এবং সচেতনতা একসাথে ব্যবহার করলে বেশিরভাগ ফিশিং, স্ক্যাম এবং সাইবার আক্রমণ আগেই প্রতিরোধ করা সম্ভব।
-              </p>
-            </div>
-            <div class="sub-surface rounded-xl p-4 min-w-[210px] shrink-0 space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-[var(--muted-foreground)]">ব্যক্তিগত সুরক্ষা অগ্রগতি</span>
-                <span id="ov-checklist-pct" class="font-semibold tabular-nums text-[var(--primary)]">০%</span>
-              </div>
-              <div class="w-full h-2 rounded-full progress-track overflow-hidden">
-                <div id="ov-checklist-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--primary);"></div>
-              </div>
-              <div class="text-xs text-[var(--muted-foreground)]"><span id="ov-checklist-done" class="font-medium text-[var(--foreground)]">০</span> / <span id="ov-checklist-total">১২</span>টি সুরক্ষা ধাপ সম্পন্ন</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <button type="button" data-goto="phishing" class="card-surface interactive-card rounded-xl p-5 text-left space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: color-mix(in srgb, var(--error) 12%, transparent); color: var(--error);" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/><path d="M11 8v4"/><path d="M11 16h.01"/></svg>
-              </div>
-              <span class="text-xs text-[var(--muted-foreground)]">মডিউল ১ · হিস্ট্রি সহ</span>
-            </div>
-            <div>
-              <h2 class="text-base font-semibold">ফিশিং ও স্ক্যাম ডিটেক্টর</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">বিপজ্জনক প্রোটোকল (javascript:), নকল ব্র্যান্ড লিংক এবং বাংলা/ইংরেজি প্রতারণামূলক SMS/ইমেইল বিশ্লেষণ করুন।</p>
-            </div>
-            <div class="text-xs font-medium text-[var(--primary)]">চেকার খুলুন →</div>
-          </button>
-
-          <button type="button" data-goto="logs" class="card-surface interactive-card rounded-xl p-5 text-left space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: color-mix(in srgb, var(--warning) 14%, transparent); color: var(--warning);" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-              </div>
-              <span class="text-xs text-[var(--muted-foreground)]">মডিউল ২ · Bulk রুল</span>
-            </div>
-            <div>
-              <h2 class="text-base font-semibold">লগ মনিটর ও অ্যাটাক অ্যালার্ট</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">সার্ভার/SSH লগ থেকে SQLi, XSS, Brute-Force শনাক্ত করুন। CSV/JSON রিপোর্ট ও Bulk ফায়ারওয়াল স্ক্রিপ্ট কপি করুন।</p>
-            </div>
-            <div class="text-xs font-medium text-[var(--primary)]">লগ মনিটর খুলুন →</div>
-          </button>
-
-          <button type="button" data-goto="guard" class="card-surface interactive-card rounded-xl p-5 text-left space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: color-mix(in srgb, var(--success) 14%, transparent); color: var(--success);" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-              </div>
-              <span class="text-xs text-[var(--muted-foreground)]">মডিউল ৩ · Bulk জেন</span>
-            </div>
-            <div>
-              <h2 class="text-base font-semibold">পাসওয়ার্ড ও কোড সিকিউরিটি গার্ড</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">এনট্রপি পরীক্ষক, নিরাপদ পাসওয়ার্ড/পাসফ্রেজ জেনারেটর, একসাথে ৫টি পাসওয়ার্ড তৈরি এবং কোড দুর্বলতা স্ক্যানার।</p>
-            </div>
-            <div class="text-xs font-medium text-[var(--primary)]">গার্ড খুলুন →</div>
-          </button>
-
-          <button type="button" data-goto="awareness" class="card-surface interactive-card rounded-xl p-5 text-left space-y-3">
-            <div class="flex items-center justify-between">
-              <div class="w-9 h-9 rounded-lg flex items-center justify-center" style="background-color: color-mix(in srgb, var(--primary) 14%, transparent); color: var(--primary);" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              </div>
-              <span class="text-xs text-[var(--muted-foreground)]">মডিউল ৪</span>
-            </div>
-            <div>
-              <h2 class="text-base font-semibold">সচেতনতা গাইড, চেকলিস্ট ও কুইজ</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-1 leading-relaxed">বিকাশ/নগদ প্রতারণা, 2FA, ফিশিং চেনার উপায়, ১২-ধাপের সুরক্ষা চেকলিস্ট এবং ৮টি বাস্তব কুইজ।</p>
-            </div>
-            <div class="text-xs font-medium text-[var(--primary)]">শিখুন ও পরীক্ষা দিন →</div>
-          </button>
-        </div>
-
-        <div class="sub-surface rounded-xl p-4 flex flex-col sm:flex-row sm:items-center gap-3 text-xs text-[var(--muted-foreground)]">
-          <div class="shrink-0 font-semibold text-[var(--foreground)]">স্বচ্ছতা ও গোপনীয়তা নোট:</div>
-          <p class="leading-relaxed">
-            সব বিশ্লেষণ লোকাল হিউরিস্টিক ও প্যাটার্ন-ভিত্তিক। স্ক্যান হিস্ট্রি ও চেকলিস্ট কেবল আপনার ব্রাউজারের <code class="mono-scroll">localStorage</code>-এ থাকে—সংবেদনশীল মেসেজ স্ক্যান করলে শেষে হিস্ট্রি মুছে ফেলুন।
-          </p>
-        </div>
-      </section>
-
-      <!-- ============ TAB 2: PHISHING & SCAM CHECKER ============ -->
-      <section id="panel-phishing" class="panel-anim hidden space-y-5">
-        <div class="card-surface rounded-xl p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-lg font-semibold">ফিশিং ও স্ক্যাম ডিটেক্টর</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">কোনো লিংক বা সন্দেহজনক মেসেজ না খুলে এখানে পেস্ট করে ঝুঁকি যাচাই করুন।</p>
-            </div>
-            <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 text-xs">
-              <button type="button" id="phish-mode-url" class="px-3 py-1.5 rounded-md font-medium" style="background-color: var(--primary); color: var(--primary-foreground);">লিংক / URL</button>
-              <button type="button" id="phish-mode-msg" class="px-3 py-1.5 rounded-md text-[var(--muted-foreground)]">মেসেজ / ইমেইল</button>
-            </div>
-          </div>
-
-          <div id="phish-url-box" class="space-y-3">
-            <label for="phish-url-input" class="block text-xs font-medium text-[var(--muted-foreground)]">সন্দেহজনক URL লিখুন বা পেস্ট করুন</label>
-            <div class="flex flex-col sm:flex-row gap-2">
-              <input id="phish-url-input" type="text" placeholder="যেমন: https://bka5h-verify-otp.xyz/login" class="input-base flex-1 rounded-lg px-3.5 py-2.5 text-sm mono-scroll min-w-0" />
-              <div class="flex gap-2 shrink-0">
-                <button id="phish-url-scan" type="button" class="btn-primary rounded-lg px-5 py-2.5 text-sm font-medium flex-1 sm:flex-none">স্ক্যান করুন</button>
-                <button id="phish-clear-btn" type="button" class="btn-secondary rounded-lg px-3 py-2.5 text-xs">ক্লিয়ার</button>
-              </div>
-            </div>
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span class="text-[var(--muted-foreground)]">উদাহরণ:</span>
-              <button type="button" data-sample-url="http://bkash-kyc-update.verify-account.xyz/login?otp=1" class="btn-secondary rounded-md px-2.5 py-1">নকল বিকাশ লিংক</button>
-              <button type="button" data-sample-url="javascript:alert(document.cookie)" class="btn-secondary rounded-md px-2.5 py-1">JS প্রোটোকল</button>
-              <button type="button" data-sample-url="https://www.bkash.com/en/app" class="btn-secondary rounded-md px-2.5 py-1">নিরাপদ লিংক</button>
-            </div>
-          </div>
-
-          <div id="phish-msg-box" class="hidden space-y-3">
-            <label for="phish-msg-input" class="block text-xs font-medium text-[var(--muted-foreground)]">SMS, WhatsApp বা ইমেইলের লেখা পেস্ট করুন</label>
-            <textarea id="phish-msg-input" rows="5" placeholder="যেমন: জরুরি বিজ্ঞপ্তি! আপনার নগদ অ্যাকাউন্ট ২৪ ঘন্টার মধ্যে ব্লক হয়ে যাবে..." class="input-base w-full rounded-lg px-3.5 py-2.5 text-sm"></textarea>
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div class="flex flex-wrap items-center gap-2 text-xs">
-                <span class="text-[var(--muted-foreground)]">উদাহরণ:</span>
-                <button type="button" data-sample-msg="bkash" class="btn-secondary rounded-md px-2.5 py-1">বিকাশ ওটিপি স্ক্যাম</button>
-                <button type="button" data-sample-msg="lottery" class="btn-secondary rounded-md px-2.5 py-1">লটারি প্রতারণা</button>
-                <button type="button" data-sample-msg="safe" class="btn-secondary rounded-md px-2.5 py-1">নিরাপদ মেসেজ</button>
-              </div>
-              <div class="flex gap-2 shrink-0">
-                <button id="phish-msg-clear-btn" type="button" class="btn-secondary rounded-lg px-3 py-2 text-xs">ক্লিয়ার</button>
-                <button id="phish-msg-scan" type="button" class="btn-primary rounded-lg px-5 py-2 text-sm font-medium">বিশ্লেষণ করুন</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Result Panel -->
-        <div id="phish-result" class="hidden card-surface rounded-xl p-5 sm:p-6 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border)]">
-            <div class="space-y-1">
-              <div class="flex items-center gap-2.5 flex-wrap">
-                <span id="phish-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold">—</span>
-                <span id="phish-verdict-title" class="text-base font-semibold">—</span>
-              </div>
-              <p id="phish-target" class="text-xs text-[var(--muted-foreground)] mono-scroll break-all"></p>
-            </div>
-            <div class="flex items-center gap-3 shrink-0">
-              <div class="text-right">
-                <div class="text-xs text-[var(--muted-foreground)]">ঝুঁকি স্কোর</div>
-                <div class="text-2xl font-bold tabular-nums leading-none mt-1"><span id="phish-score">0</span><span class="text-xs font-normal text-[var(--muted-foreground)]"> / 100</span></div>
-              </div>
-              <svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true">
-                <circle cx="28" cy="28" r="23" fill="none" stroke="currentColor" stroke-width="5" style="color: color-mix(in srgb, var(--foreground) 12%, transparent);" />
-                <circle id="phish-ring" cx="28" cy="28" r="23" fill="none" stroke="var(--primary)" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.51" stroke-dashoffset="144.51" transform="rotate(-90 28 28)" style="transition: stroke-dashoffset 0.35s ease, stroke 0.25s ease;" />
-              </svg>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div class="space-y-2.5">
-              <h3 class="text-sm font-semibold">শনাক্তকৃত কারণসমূহ</h3>
-              <ul id="phish-reasons" class="space-y-2 text-xs"></ul>
-            </div>
-            <div class="space-y-2.5">
-              <h3 class="text-sm font-semibold">এখন আপনার করণীয়</h3>
-              <div id="phish-advice" class="sub-surface rounded-lg p-3.5 text-xs space-y-2 leading-relaxed"></div>
-            </div>
-          </div>
-
-          <div id="phish-embedded-urls-wrap" class="hidden pt-4 border-t border-[var(--border)] space-y-2">
-            <h3 class="text-sm font-semibold">মেসেজে পাওয়া লিংকসমূহ</h3>
-            <div id="phish-embedded-urls" class="space-y-2 text-xs"></div>
-          </div>
-        </div>
-
-        <!-- Scan History -->
-        <div id="phish-history-wrap" class="hidden card-surface rounded-xl p-5 space-y-3">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="text-sm font-semibold">সাম্প্রতিক স্ক্যান হিস্ট্রি (সর্বোচ্চ ৬টি)</h3>
-            <button id="phish-history-clear" type="button" class="btn-secondary rounded px-2 py-1 text-xs">হিস্ট্রি মুছুন</button>
-          </div>
-          <div id="phish-history-list" class="space-y-2 text-xs"></div>
-        </div>
-      </section>
-
-      <!-- ============ TAB 3: LOG MONITOR ============ -->
-      <section id="panel-logs" class="panel-anim hidden space-y-5">
-        <div class="card-surface rounded-xl p-5 sm:p-6 space-y-4">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <h2 class="text-lg font-semibold">সিকিউরিটি লগ মনিটর ও অ্যাটাক অ্যালার্ট</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Nginx, Apache বা SSH লগ পেস্ট করুন অথবা ফাইল লোড করুন (CSV ফর্মুলা-সেফ এক্সপোর্ট)।</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <label class="btn-secondary rounded-lg px-3 py-1.5 text-xs cursor-pointer font-medium">
-                ফাইল আপলোড
-                <input id="log-file-input" type="file" accept=".log,.txt,.csv" class="hidden" />
-              </label>
-              <button id="log-export-btn" type="button" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium hidden">CSV রিপোর্ট</button>
-              <button id="log-export-json-btn" type="button" class="btn-secondary rounded-lg px-3 py-1.5 text-xs font-medium hidden">JSON রিপোর্ট</button>
-            </div>
-          </div>
-
-          <textarea id="log-input" rows="7" placeholder="এখানে সার্ভার বা SSH লগ পেস্ট করুন..." class="input-base w-full rounded-lg px-3.5 py-2.5 text-xs mono-scroll leading-relaxed"></textarea>
-
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2 text-xs">
-              <span class="text-[var(--muted-foreground)]">নমুনা লগ:</span>
-              <button type="button" data-sample-log="mixed" class="btn-secondary rounded-md px-2.5 py-1">মিশ্র আক্রমণ লগ</button>
-              <button type="button" data-sample-log="ssh" class="btn-secondary rounded-md px-2.5 py-1">SSH Brute-Force</button>
-              <button type="button" data-sample-log="clean" class="btn-secondary rounded-md px-2.5 py-1">স্বাভাবিক ট্রাফিক</button>
-            </div>
-            <button id="log-analyze-btn" type="button" class="btn-primary rounded-lg px-5 py-2 text-sm font-medium shrink-0">লগ বিশ্লেষণ করুন</button>
-          </div>
-        </div>
-
-        <div id="log-results" class="hidden space-y-5">
-          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-            <div class="card-surface rounded-xl p-4">
-              <div class="text-xs text-[var(--muted-foreground)]">মোট লগ লাইন</div>
-              <div id="log-kpi-total" class="text-2xl font-bold tabular-nums mt-1">0</div>
-            </div>
-            <div class="card-surface rounded-xl p-4">
-              <div class="text-xs text-[var(--muted-foreground)]">শনাক্তকৃত হুমকি</div>
-              <div id="log-kpi-threats" class="text-2xl font-bold tabular-nums mt-1" style="color: var(--warning);">0</div>
-            </div>
-            <div class="card-surface rounded-xl p-4">
-              <div class="text-xs text-[var(--muted-foreground)]">উচ্চ / ক্রিটিক্যাল</div>
-              <div id="log-kpi-critical" class="text-2xl font-bold tabular-nums mt-1" style="color: var(--error);">0</div>
-            </div>
-            <div class="card-surface rounded-xl p-4">
-              <div class="text-xs text-[var(--muted-foreground)]">সন্দেহজনক IP</div>
-              <div id="log-kpi-ips" class="text-2xl font-bold tabular-nums mt-1" style="color: var(--primary);">0</div>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
-            <div class="card-surface rounded-xl p-5 lg:col-span-2 space-y-3">
-              <h3 class="text-sm font-semibold">আক্রমণের ধরন অনুযায়ী বণ্টন</h3>
-              <div id="log-chart" class="space-y-2.5 text-xs"></div>
-            </div>
-
-            <div class="card-surface rounded-xl p-5 lg:col-span-3 space-y-3 min-w-0">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-sm font-semibold">সন্দেহজনক IP ও ব্লক রুল</h3>
-                <div class="flex items-center gap-2">
-                  <select id="log-fw-format" class="input-base rounded-md px-2 py-1 text-xs">
-                    <option value="ufw">UFW (Ubuntu)</option>
-                    <option value="nginx">Nginx</option>
-                    <option value="iptables">iptables / ip6tables</option>
-                  </select>
-                  <button id="log-copy-bulk-btn" type="button" class="btn-secondary rounded-md px-2.5 py-1 text-xs">সব রুল কপি</button>
-                </div>
-              </div>
-              <div class="overflow-x-auto">
-                <table class="w-full text-xs text-left border-collapse">
-                  <thead>
-                    <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                      <th class="py-2 pr-3 font-medium">IP ঠিকানা</th>
-                      <th class="py-2 pr-3 font-medium">ইভেন্ট</th>
-                      <th class="py-2 pr-3 font-medium">ধরন</th>
-                      <th class="py-2 font-medium text-right">কমান্ড</th>
-                    </tr>
-                  </thead>
-                  <tbody id="log-ip-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div class="card-surface rounded-xl p-5 space-y-3 min-w-0">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <h3 class="text-sm font-semibold">শনাক্তকৃত লগ ইভেন্টসমূহ</h3>
-              <div class="flex flex-wrap items-center gap-2">
-                <select id="log-filter-sev" class="input-base rounded-md px-2.5 py-1.5 text-xs">
-                  <option value="all">সব মাত্রা</option>
-                  <option value="critical">ক্রিটিক্যাল</option>
-                  <option value="high">উচ্চ</option>
-                  <option value="medium">মাঝারি</option>
-                </select>
-                <input id="log-filter-q" type="text" placeholder="IP বা টেক্সট খুঁজুন..." class="input-base rounded-md px-2.5 py-1.5 text-xs w-44" />
-              </div>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-xs text-left border-collapse">
-                <thead>
-                  <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
-                    <th class="py-2 pr-3 font-medium whitespace-nowrap">লাইন</th>
-                    <th class="py-2 pr-3 font-medium whitespace-nowrap">মাত্রা</th>
-                    <th class="py-2 pr-3 font-medium whitespace-nowrap">ধরন</th>
-                    <th class="py-2 pr-3 font-medium whitespace-nowrap">IP</th>
-                    <th class="py-2 font-medium">লগ বিবরণ</th>
-                  </tr>
-                </thead>
-                <tbody id="log-events-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============ TAB 4: PASSWORD & CODE GUARD ============ -->
-      <section id="panel-guard" class="panel-anim hidden space-y-5">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="card-surface rounded-xl p-5 sm:p-6 space-y-4">
-            <div>
-              <h2 class="text-lg font-semibold">পাসওয়ার্ড শক্তিমত্তা পরীক্ষক</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">আপনার পাসওয়ার্ড ব্রাউজারের বাইরে যায় না। রিয়েল-টাইমে এনট্রপি ও দুর্বলতা দেখুন।</p>
-            </div>
-            <div class="relative">
-              <input id="pw-input" type="password" autocomplete="off" spellcheck="false" placeholder="এখানে পাসওয়ার্ড লিখে পরীক্ষা করুন..." class="input-base w-full rounded-lg pl-3.5 pr-16 py-2.5 text-sm mono-scroll" />
-              <button id="pw-toggle-vis" type="button" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">দেখান</button>
-            </div>
-            <div class="space-y-2">
-              <div class="flex items-center justify-between text-xs">
-                <span id="pw-strength-label" class="font-semibold text-[var(--muted-foreground)]">কোনো পাসওয়ার্ড দেওয়া হয়নি</span>
-                <span class="tabular-nums text-[var(--muted-foreground)]">এনট্রপি: <strong id="pw-entropy" class="text-[var(--foreground)]">0</strong> bits</span>
-              </div>
-              <div class="w-full h-2.5 rounded-full progress-track overflow-hidden">
-                <div id="pw-meter-bar" class="h-full rounded-full transition-all duration-200" style="width: 0%; background-color: var(--primary);"></div>
-              </div>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 text-xs">
-              <div class="sub-surface rounded-lg p-3">
-                <div class="text-[var(--muted-foreground)]">ফাস্ট GPU ক্র্যাক অনুমান</div>
-                <div id="pw-crack-fast" class="font-semibold mt-1">—</div>
-              </div>
-              <div class="sub-surface rounded-lg p-3">
-                <div class="text-[var(--muted-foreground)]">Argon2/bcrypt অনুমান</div>
-                <div id="pw-crack-slow" class="font-semibold mt-1">—</div>
-              </div>
-            </div>
-            <ul id="pw-checks" class="space-y-1.5 text-xs text-[var(--muted-foreground)]"></ul>
-            <div class="pt-3 border-t border-[var(--border)] space-y-1.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-[var(--muted-foreground)]">SHA-256 হ্যাশ (শিক্ষামূলক প্রিভিউ)</span>
-                <span class="text-[var(--muted-foreground)]">অ্যাপে Argon2id ব্যবহার করুন</span>
-              </div>
-              <div id="pw-sha256" class="sub-surface rounded-lg px-3 py-2 text-xs mono-scroll break-all text-[var(--muted-foreground)]">—</div>
-            </div>
-          </div>
-
-          <div class="card-surface rounded-xl p-5 sm:p-6 space-y-4">
-            <div class="flex items-center justify-between gap-2 flex-wrap">
-              <div>
-                <h2 class="text-lg font-semibold">নিরাপদ পাসওয়ার্ড জেনারেটর</h2>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5"><code class="mono-scroll">crypto.getRandomValues()</code> ব্যবহার করে তৈরি।</p>
-              </div>
-              <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 text-xs">
-                <button type="button" id="gen-mode-rand" class="px-2.5 py-1 rounded-md font-medium" style="background-color: var(--primary); color: var(--primary-foreground);">র‍্যান্ডম</button>
-                <button type="button" id="gen-mode-phrase" class="px-2.5 py-1 rounded-md text-[var(--muted-foreground)]">পাসফ্রেজ</button>
-              </div>
-            </div>
-
-            <div class="sub-surface rounded-lg p-3.5 flex items-center gap-2">
-              <div id="gen-output" class="flex-1 mono-scroll text-sm sm:text-base font-medium break-all select-all min-w-0">—</div>
-              <button id="gen-copy-btn" type="button" class="btn-secondary rounded-md px-3 py-1.5 text-xs shrink-0">কপি</button>
-            </div>
-
-            <div id="gen-rand-opts" class="space-y-3 text-xs">
-              <label class="flex items-center justify-between gap-3">
-                <span class="text-[var(--muted-foreground)]">দৈর্ঘ্য: <strong id="gen-len-val" class="text-[var(--foreground)] tabular-nums">18</strong> অক্ষর</span>
-                <input id="gen-len" type="range" min="12" max="36" value="18" class="w-44 accent-[var(--primary)]" />
-              </label>
-              <div class="grid grid-cols-2 gap-2">
-                <label class="flex items-center gap-2 sub-surface rounded-lg px-3 py-2 cursor-pointer"><input id="gen-upper" type="checkbox" checked class="accent-[var(--primary)]" /> বড় হাতের (A-Z)</label>
-                <label class="flex items-center gap-2 sub-surface rounded-lg px-3 py-2 cursor-pointer"><input id="gen-lower" type="checkbox" checked class="accent-[var(--primary)]" /> ছোট হাতের (a-z)</label>
-                <label class="flex items-center gap-2 sub-surface rounded-lg px-3 py-2 cursor-pointer"><input id="gen-num" type="checkbox" checked class="accent-[var(--primary)]" /> সংখ্যা (0-9)</label>
-                <label class="flex items-center gap-2 sub-surface rounded-lg px-3 py-2 cursor-pointer"><input id="gen-sym" type="checkbox" checked class="accent-[var(--primary)]" /> চিহ্ন (!@#$%...)</label>
-              </div>
-              <label class="flex items-center gap-2 text-[var(--muted-foreground)] cursor-pointer"><input id="gen-ambig" type="checkbox" checked class="accent-[var(--primary)]" /> বিভ্রান্তিকর অক্ষর বাদ দিন (O, 0, l, 1, I)</label>
-            </div>
-
-            <div id="gen-phrase-opts" class="hidden space-y-3 text-xs">
-              <label class="flex items-center justify-between gap-3">
-                <span class="text-[var(--muted-foreground)]">শব্দ সংখ্যা: <strong id="gen-words-val" class="text-[var(--foreground)] tabular-nums">4</strong></span>
-                <input id="gen-words" type="range" min="3" max="6" value="4" class="w-44 accent-[var(--primary)]" />
-              </label>
-              <label class="flex items-center gap-2 text-[var(--muted-foreground)] cursor-pointer"><input id="gen-phrase-num" type="checkbox" checked class="accent-[var(--primary)]" /> শেষে সংখ্যা ও চিহ্ন যোগ করুন</label>
-            </div>
-
-            <div class="flex flex-wrap gap-2">
-              <button id="gen-run-btn" type="button" class="btn-primary rounded-lg px-4 py-2 text-sm font-medium flex-1">নতুন তৈরি</button>
-              <button id="gen-bulk-btn" type="button" class="btn-secondary rounded-lg px-3 py-2 text-xs font-medium">৫টি একসাথে</button>
-              <button id="gen-test-btn" type="button" class="btn-secondary rounded-lg px-3 py-2 text-xs font-medium">পরীক্ষকে পাঠান</button>
-            </div>
-            <div id="gen-bulk-list" class="hidden space-y-1.5 pt-2 border-t border-[var(--border)] text-xs"></div>
-          </div>
-        </div>
-
-        <div class="card-surface rounded-xl p-5 sm:p-6 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h2 class="text-lg font-semibold">কোড ও কনফিগারেশন সিকিউরিটি চেকার</h2>
-              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">hardcoded secret, SQLi, XSS, দুর্বল হ্যাশিং, HTTP এন্ডপয়েন্ট আগেই খুঁজে বের করুন।</p>
-            </div>
-            <button id="code-sample-btn" type="button" class="btn-secondary rounded-lg px-3 py-1.5 text-xs">নমুনা কোড লোড</button>
-          </div>
-          <textarea id="code-input" rows="6" placeholder="JavaScript, Python, SQL, বা .env কনফিগ এখানে পেস্ট করুন..." class="input-base w-full rounded-lg px-3.5 py-2.5 text-xs mono-scroll leading-relaxed"></textarea>
-          <div class="flex justify-end">
-            <button id="code-scan-btn" type="button" class="btn-primary rounded-lg px-5 py-2 text-sm font-medium">দুর্বলতা স্ক্যান করুন</button>
-          </div>
-          <div id="code-results" class="hidden space-y-2.5 pt-3 border-t border-[var(--border)]"></div>
-        </div>
-      </section>
-
-      <!-- ============ TAB 5: AWARENESS, CHECKLIST & QUIZ ============ -->
-      <section id="panel-awareness" class="panel-anim hidden space-y-6">
-        <div class="space-y-3">
-          <h2 class="text-lg font-semibold">জরুরি সাইবার সচেতনতা গাইড</h2>
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <article class="card-surface rounded-xl p-5 space-y-2">
-              <h3 class="text-sm font-semibold">বিকাশ, নগদ ও ব্যাংক প্রতারণা প্রতিরোধ</h3>
-              <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 leading-relaxed list-disc pl-4">
-                <li>কোনো কোম্পানি বা "হেল্পলাইন অফিসার" কখনোই আপনার <strong>PIN, OTP বা পাসওয়ার্ড</strong> চাইবে না।</li>
-                <li>ভুল করে টাকা এসেছে বলে কল এলে আগে নিজের অ্যাপে ব্যালেন্স ও স্টেটমেন্ট যাচাই করুন—SMS দেখে বিশ্বাস করবেন না।</li>
-                <li>সন্দেহজনক কল এলে কেটে দিয়ে সরাসরি অফিশিয়াল নম্বরে (যেমন ১৬২৪৭ / ১৬১৬৭) যোগাযোগ করুন।</li>
-              </ul>
-            </article>
-            <article class="card-surface rounded-xl p-5 space-y-2">
-              <h3 class="text-sm font-semibold">ফিশিং লিংক চেনার সহজ নিয়ম</h3>
-              <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 leading-relaxed list-disc pl-4">
-                <li>ডোমেইনের বানান ভালোভাবে দেখুন (<code class="mono-scroll">bkash.com</code> বনাম <code class="mono-scroll">bkash-verify.xyz</code> বা <code class="mono-scroll">bka5h.com</code>)।</li>
-                <li>"এখনই না করলে অ্যাকাউন্ট বন্ধ হবে" — এমন তাড়াহুড়ো ও ভয় দেখানো মেসেজ বেশিরভাগ সময় প্রতারণা।</li>
-                <li>অপরিচিত লিংকে লগইন না করে ব্রাউজারে নিজে ঠিকানা লিখে অথবা অফিশিয়াল অ্যাপ থেকে প্রবেশ করুন।</li>
-              </ul>
-            </article>
-            <article class="card-surface rounded-xl p-5 space-y-2">
-              <h3 class="text-sm font-semibold">অ্যাকাউন্ট ও ডিভাইস সুরক্ষা (Zero-Trust অভ্যাস)</h3>
-              <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 leading-relaxed list-disc pl-4">
-                <li>গুরুত্বপূর্ণ সব অ্যাকাউন্টে <strong>Authenticator অ্যাপ</strong> বা Passkey দিয়ে 2FA চালু করুন।</li>
-                <li>প্রতিটি সাইটে আলাদা পাসওয়ার্ড রাখুন; মনে রাখতে Bitwarden/KeePassXC-এর মতো পাসওয়ার্ড ম্যানেজার ব্যবহার করুন।</li>
-                <li>ফোন ও কম্পিউটারের OS/ব্রাউজার আপডেট রাখুন এবং অজানা APK বা ক্র্যাকড সফটওয়্যার ইনস্টল করবেন না।</li>
-              </ul>
-            </article>
-            <article class="card-surface rounded-xl p-5 space-y-2">
-              <h3 class="text-sm font-semibold">হ্যাক বা প্রতারণার শিকার হলে জরুরি করণীয়</h3>
-              <ul class="text-xs text-[var(--muted-foreground)] space-y-1.5 leading-relaxed list-disc pl-4">
-                <li>তাৎক্ষণিক পাসওয়ার্ড বদলান, সব অজানা ডিভাইস থেকে লগআউট করুন এবং ব্যাংক/এমএফএস কার্ড ব্লক করুন।</li>
-                <li>সব স্ক্রিনশট, লেনদেনের TrxID, ফোন নম্বর ও লিংক প্রমাণ হিসেবে সংরক্ষণ করুন।</li>
-                <li>বাংলাদেশে জরুরি সহায়তায় <strong>৯৯৯</strong> বা নিকটস্থ থানায় GD করুন এবং <strong>পুলিশের সাইবার ক্রাইম ইউনিট / BGD e-GOV CIRT</strong>-এ রিপোর্ট করুন।</li>
-              </ul>
-            </article>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="card-surface rounded-xl p-5 sm:p-6 space-y-4">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <h2 class="text-base font-semibold">১২-ধাপের সুরক্ষা চেকলিস্ট</h2>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">আপনার অগ্রগতি স্বয়ংক্রিয়ভাবে ব্রাউজারে সেভ থাকে।</p>
-              </div>
-              <button id="checklist-reset-btn" type="button" class="btn-secondary rounded-md px-2.5 py-1 text-xs shrink-0">রিসেট</button>
-            </div>
-            <div class="space-y-1.5">
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-[var(--muted-foreground)]">মোট সুরক্ষা স্কোর</span>
-                <span id="cl-pct-text" class="font-semibold tabular-nums text-[var(--primary)]">০%</span>
-              </div>
-              <div class="w-full h-2 rounded-full progress-track overflow-hidden">
-                <div id="cl-bar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background-color: var(--primary);"></div>
-              </div>
-            </div>
-            <div id="checklist-items" class="space-y-2 text-xs"></div>
-          </div>
-
-          <div class="card-surface rounded-xl p-5 sm:p-6 space-y-4">
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <h2 class="text-base font-semibold">ইন্টারেক্টিভ কুইজ: নিরাপদ না প্রতারণা?</h2>
-                <p class="text-xs text-[var(--muted-foreground)] mt-0.5">৮টি বাস্তব পরিস্থিতি যাচাই করে আপনার দক্ষতা পরীক্ষা করুন।</p>
-              </div>
-              <span id="quiz-progress" class="badge-info px-2.5 py-0.5 rounded-full text-xs font-medium shrink-0">১ / ৮</span>
-            </div>
-
-            <div id="quiz-stage" class="space-y-4">
-              <div class="sub-surface rounded-lg p-4 space-y-2">
-                <div id="quiz-channel" class="text-xs font-medium text-[var(--muted-foreground)]"></div>
-                <div id="quiz-prompt" class="text-sm leading-relaxed"></div>
-              </div>
-              <div class="grid grid-cols-2 gap-3">
-                <button id="quiz-btn-safe" type="button" class="btn-secondary rounded-lg py-2.5 text-sm font-medium">নিরাপদ</button>
-                <button id="quiz-btn-scam" type="button" class="btn-secondary rounded-lg py-2.5 text-sm font-medium">প্রতারণা / হুমকি</button>
-              </div>
-              <div id="quiz-feedback" class="hidden rounded-lg p-3.5 text-xs space-y-2 leading-relaxed"></div>
-              <div class="flex justify-end">
-                <button id="quiz-next-btn" type="button" class="btn-primary rounded-lg px-4 py-2 text-xs font-medium hidden">পরবর্তী প্রশ্ন →</button>
-              </div>
-            </div>
-
-            <div id="quiz-done" class="hidden sub-surface rounded-xl p-5 text-center space-y-3">
-              <div class="text-sm text-[var(--muted-foreground)]">আপনার কুইজ সম্পন্ন হয়েছে!</div>
-              <div id="quiz-final-score" class="text-3xl font-bold tabular-nums text-[var(--primary)]">০ / ৮</div>
-              <p id="quiz-final-msg" class="text-xs text-[var(--muted-foreground)] leading-relaxed"></p>
-              <button id="quiz-restart-btn" type="button" class="btn-primary rounded-lg px-4 py-2 text-xs font-medium">আবার খেলুন</button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="border-t border-[var(--border)] bg-[var(--card)] mt-8">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
-        <div>সুরক্ষা শিল্ড প্রো — শুধুমাত্র বৈধ ডিফেন্সিভ নিরাপত্তা, প্রতিরোধ ও সচেতনতার জন্য নির্মিত।</div>
-        <div>১০০% লোকাল ব্রাউজার এক্সিকিউশন · শূন্য ট্র্যাকিং</div>
-      </div>
-    </footer>
+<main id="appMain">
+  <div class="status-bar">
+    <span class="pill">✔ CSP Firewall</span><span class="pill">✔ Zero-XSS</span><span class="pill">✔ QR Isolation</span><span class="pill">✔ Auto-Lock</span>
   </div>
 
-  <script>
-    (function () {
-      'use strict';
+  <section id="phishing" class="panel active">
+    <h2>ফিশিং লিংক ও স্ক্যাম মেসেজ ডিটেক্টর</h2>
+    <input type="text" id="urlInput" maxlength="2000" placeholder="https://example.com বা মেসেজ লিখুন..." />
+    <div class="btn-row">
+      <button id="scanBtn">স্ক্যান করুন</button>
+      <button class="secondary" id="clearUrlBtn">ক্লিয়ার</button>
+      <button class="secondary" id="demoScamBtn">নকল বিকাশ টেস্ট</button>
+    </div>
+    <div id="phishResult" class="result-box">
+      <div id="riskBadge" class="risk-badge"></div>
+      <div id="riskScoreText" style="font-weight:600; margin-bottom:6px;"></div>
+      <ul id="riskReasons" class="reasons"></ul>
+    </div>
+  </section>
 
-      // ---------- Safe Utility Helpers ----------
-      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
-      function toBn(n) { return String(n ?? '').replace(/\d/g, d => bnDigits[d]); }
+  <section id="qr" class="panel">
+    <h2>নিরাপদ QR কোড স্ক্যানার ও জেনারেটর</h2>
+    <div class="btn-row">
+      <button id="startCamBtn">ক্যামেরা চালু</button>
+      <button class="secondary" id="stopCamBtn">বন্ধ করুন</button>
+      <label class="secondary" style="padding:8px 12px; border-radius:8px; cursor:pointer;">ছবি আপলোড <input type="file" id="qrFileInput" accept="image/*" style="display:none;" /></label>
+    </div>
+    <div id="qr-reader"></div>
+    <input type="text" id="qrGenInput" maxlength="500" placeholder="QR তৈরির জন্য লিংক লিখুন..." style="margin-top:12px;" />
+    <button id="qrGenBtn">QR তৈরি করুন</button>
+    <div id="qr-output"></div>
+  </section>
 
-      function escapeHtml(str) {
-        return String(str ?? '')
-          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-      }
+  <section id="footprint" class="panel">
+    <h2>ডিজিটাল ফুটপ্রিন্ট ও ডিভাইস রেকর্ড</h2>
+    <button id="auditBtn">আমার ডিজিটাল ফুটপ্রিন্ট দেখুন</button>
+    <div id="footprintResult" class="result-box"></div>
+  </section>
 
-      function csvSafe(val) {
-        let s = String(val ?? '').replace(/"/g, '""');
-        if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
-        return `"${s}"`;
-      }
+  <section id="pass" class="panel">
+    <h2>পাসওয়ার্ড গার্ড ও কোড স্ক্যানার</h2>
+    <input type="password" id="passInput" maxlength="128" placeholder="পাসওয়ার্ড লিখুন..." />
+    <div class="btn-row">
+      <button id="checkPassBtn">শক্তি যাচাই</button>
+      <button class="secondary" id="breachCheckBtn">ডেটা লিক চেক</button>
+      <button class="secondary" id="genPassBtn">শক্তিশালী পাসওয়ার্ড</button>
+    </div>
+    <div id="passResult" class="result-box"></div>
+    <textarea id="codeInput" maxlength="15000" placeholder="JavaScript, Python, PHP, SQL, C++ কোড পেস্ট করুন..." style="margin-top:12px;"></textarea>
+    <button id="checkCodeBtn">কোড স্ক্যান করুন</button>
+    <div id="codeResult" class="result-box"></div>
+  </section>
 
-      function triggerDownload(blob, filename) {
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = filename;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
+  <section id="logs" class="panel">
+    <h2>সার্ভার ও SSH লগ মনিটর</h2>
+    <textarea id="logInput" maxlength="50000" placeholder="Failed password for root from 192.168.1.50 port 44322 ssh2"></textarea>
+    <div class="btn-row"><button id="analyzeLogBtn">বিশ্লেষণ করুন</button><button class="secondary" id="exportCsvBtn">CSV ডাউনলোড</button></div>
+    <div id="logResult" class="result-box"><div id="logSummary" style="font-weight:600;"></div><ul id="logList" class="reasons"></ul></div>
+  </section>
 
-      let toastTimer = null;
-      function showToast(msg) {
-        const el = document.getElementById('toast');
-        if (!el) return;
-        el.textContent = msg;
-        el.classList.remove('hidden');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('hidden'), 2400);
-      }
+  <section id="helpline" class="panel">
+    <h2>দেশভিত্তিক অফিসিয়াল সাইবার হেল্পলাইন</h2>
+    <select id="countrySelect" class="full">
+      <option value="BD">🇧🇩 বাংলাদেশ (Bangladesh)</option>
+      <option value="IN">🇮🇳 ভারত (India)</option>
+      <option value="US">🇺🇸 যুক্তরাষ্ট্র (USA)</option>
+      <option value="UK">🇬🇧 যুক্তরাজ্য (UK)</option>
+      <option value="SA">🇸🇦 সৌদি আরব (Saudi Arabia)</option>
+    </select>
+    <div id="helplineBox" class="helpline-card"></div>
+  </section>
 
-      function copyText(text, successMsg) {
-        if (!text) return;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(
-            () => showToast(successMsg || 'কপি করা হয়েছে'),
-            () => fallbackCopy(text, successMsg)
-          );
-        } else {
-          fallbackCopy(text, successMsg);
-        }
-      }
+  <section id="history" class="panel">
+    <h2>স্ক্যান হিস্ট্রি</h2>
+    <button class="danger" id="clearHistoryBtn" style="margin-bottom:10px;">হিস্ট্রি মুছুন</button>
+    <div id="historyList" class="result-box" style="display:block; max-height:240px; overflow-y:auto;"></div>
+  </section>
+</main>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, signInWithPopup, GoogleAuthProvider, FacebookAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-      function fallbackCopy(text, successMsg) {
-        const ta = document.createElement('textarea');
-        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-        document.body.appendChild(ta); ta.select();
-        try {
-          document.execCommand('copy');
-          showToast(successMsg || 'কপি করা হয়েছে');
-        } catch (e) { showToast('কপি করা যায়নি, ম্যানুয়ালি সিলেক্ট করুন'); }
-        document.body.removeChild(ta);
-      }
+  const firebaseConfig = {
+    apiKey: "YOUR_FIREBASE_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    projectId: "YOUR_PROJECT_ID",
+    appId: "YOUR_APP_ID"
+  };
 
-      function storageGet(key, fallback) {
-        try { const val = localStorage.getItem(key); return val ? JSON.parse(val) : fallback; }
-        catch (e) { return fallback; }
-      }
-      function storageSet(key, value) {
-        try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
-      }
+  let auth = null;
+  const authStatus = document.getElementById("authStatus");
+  try {
+    if (firebaseConfig.apiKey !== "YOUR_FIREBASE_API_KEY") {
+      auth = getAuth(initializeApp(firebaseConfig));
+      onAuthStateChanged(auth, user => { if (user) unlockApp(user.displayName || user.email || "User"); });
+    }
+  } catch { authStatus.textContent = "Firebase কনফিগ বসালে লাইভ লগইন চালু হবে।"; }
 
-      // ---------- Theme Switcher ----------
-      const themeBtn = document.getElementById('theme-toggle-btn');
-      function applyTheme(t) {
-        const valid = t === 'light' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', valid);
-        themeBtn.textContent = valid === 'dark' ? 'লাইট থিম' : 'ডার্ক থিম';
-        storageSet('shurokkha_theme', valid);
-      }
-      applyTheme(storageGet('shurokkha_theme', 'dark'));
-      themeBtn.addEventListener('click', () => {
-        const cur = document.documentElement.getAttribute('data-theme');
-        applyTheme(cur === 'dark' ? 'light' : 'dark');
-      });
+  function unlockApp(name) {
+    document.getElementById("authGate").style.display = "none";
+    document.getElementById("mainNav").style.display = "flex";
+    document.getElementById("appMain").style.display = "block";
+    document.getElementById("logoutBtn").style.display = "inline-block";
+    document.getElementById("userLabel").textContent = "👤 " + name;
+  }
 
-      // ---------- Tab Navigation ----------
-      const tabs = document.querySelectorAll('[role="tab"]');
-      const panels = {
-        overview: document.getElementById('panel-overview'),
-        phishing: document.getElementById('panel-phishing'),
-        logs: document.getElementById('panel-logs'),
-        guard: document.getElementById('panel-guard'),
-        awareness: document.getElementById('panel-awareness')
-      };
+  document.getElementById("googleLoginBtn").addEventListener("click", async () => {
+    if (!auth) { authStatus.textContent = "কোডে firebaseConfig বসান।"; return; }
+    try { await signInWithPopup(auth, new GoogleAuthProvider()); } catch (e) { authStatus.textContent = e.message; }
+  });
+  document.getElementById("facebookLoginBtn").addEventListener("click", async () => {
+    if (!auth) { authStatus.textContent = "কোডে firebaseConfig বসান।"; return; }
+    try { await signInWithPopup(auth, new FacebookAuthProvider()); } catch (e) { authStatus.textContent = e.message; }
+  });
+  document.getElementById("bioLoginBtn").addEventListener("click", () => {
+    authStatus.textContent = window.PublicKeyCredential ? "এই ডিভাইস বায়োমেট্রিক পাসকি সাপোর্ট করে!" : "বায়োমেট্রিক সাপোর্ট নেই।";
+  });
+  document.getElementById("localPreviewBtn").addEventListener("click", () => unlockApp("Demo Mode"));
+  document.getElementById("logoutBtn").addEventListener("click", async () => { if (auth) await signOut(auth).catch(() => {}); location.reload(); });
+</script>
 
-      function switchTab(name) {
-        if (!panels[name]) return;
-        tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.tab === name ? 'true' : 'false'));
-        Object.keys(panels).forEach(k => {
-          if (k === name) {
-            panels[k].classList.remove('hidden', 'panel-anim');
-            void panels[k].offsetWidth;
-            panels[k].classList.add('panel-anim');
-          } else {
-            panels[k].classList.add('hidden');
-          }
-        });
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-      tabs.forEach(t => t.addEventListener('click', () => switchTab(t.dataset.tab)));
-      document.querySelectorAll('[data-goto]').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.goto)));
-      document.getElementById('header-score-btn').addEventListener('click', () => {
-        switchTab('awareness');
-        setTimeout(() => {
-          const cl = document.getElementById('checklist-items');
-          if (cl) cl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }, 120);
-      });
+<script>
+  const helplines = {
+    BD: { name: "BGD e-GOV CIRT / জরুরি সেবা", phone: "999 / 109", web: "https://www.cirt.gov.bd/", note: "স্ক্রিনশটসহ নিকটস্থ থানায় জিডি বা CIRT-এ রিপোর্ট করুন।" },
+    IN: { name: "Cyber Crime Portal (India)", phone: "1930", web: "https://cybercrime.gov.in/", note: "আর্থিক প্রতারণা হলে দ্রুত 1930-এ কল করুন।" },
+    US: { name: "FBI IC3 & CISA (USA)", phone: "911", web: "https://www.ic3.gov/", note: "IC3 পোর্টালে অভিযোগ জমা দিন।" },
+    UK: { name: "Action Fraud / NCSC (UK)", phone: "0300 123 2040", web: "https://www.actionfraud.police.uk/", note: "report@phishing.gov.uk-এ ফরওয়ার্ড করুন।" },
+    SA: { name: "NCA (Saudi Arabia)", phone: "911", web: "https://nca.gov.sa/", note: "সরকারি NCA পোর্টালে রিপোর্ট করুন।" }
+  };
+  function renderHelpline(code) {
+    const h = helplines[code] || helplines.BD, box = document.getElementById("helplineBox");
+    box.textContent = "";
+    const t = document.createElement("div"); t.style.fontWeight = "700"; t.textContent = h.name;
+    const p = document.createElement("div"); p.style.margin = "6px 0"; p.textContent = "📞 " + h.phone;
+    const a = document.createElement("a"); a.href = h.web; a.target = "_blank"; a.rel = "noopener noreferrer"; a.textContent = "🌐 " + h.web;
+    const n = document.createElement("p"); n.style.marginTop = "6px"; n.style.fontSize = "0.88rem"; n.textContent = h.note;
+    box.append(t, p, a, n);
+  }
+  document.getElementById("countrySelect").addEventListener("change", e => renderHelpline(e.target.value));
+  renderHelpline("BD");
 
-      // ---------- Module 1: Phishing & Scam Detector + History ----------
-      const knownBrands = ['bkash', 'nagad', 'rocket', 'upay', 'dutchbangla', 'sslcommerz', 'google', 'facebook', 'microsoft', 'apple', 'whatsapp', 'instagram', 'youtube', 'paypal', 'amazon', 'netflix', 'telegram', 'github', 'binance'];
-      const riskyTlds = ['xyz', 'top', 'click', 'zip', 'mov', 'tk', 'ml', 'ga', 'cf', 'gq', 'buzz', 'rest', 'icu', 'support', 'monster', 'cam', 'sbs', 'cfd'];
-      const shorteners = ['bit.ly', 'tinyurl.com', 't.co', 'goo.gl', 'ow.ly', 'rb.gy', 'is.gd', 'cutt.ly', 'shorturl.at', 'tiny.cc'];
-      const urlKeywords = ['login', 'signin', 'verify', 'otp', 'pin', 'password', 'update', 'kyc', 'suspend', 'blocked', 'unlock', 'refund', 'bonus', 'prize', 'claim', 'confirm', 'wallet', 'bank', 'account', 'secure'];
+  document.getElementById("themeBtn").addEventListener("click", () => {
+    document.body.classList.toggle("light");
+    document.getElementById("themeBtn").textContent = document.body.classList.contains("light") ? "🌙" : "☀️";
+  });
+  document.querySelectorAll("nav button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("nav button, .panel").forEach(el => el.classList.remove("active"));
+      btn.classList.add("active"); document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+  });
+  document.getElementById("langSelect").addEventListener("change", e => { document.documentElement.dir = e.target.value === "ar" ? "rtl" : "ltr"; });
 
-      function levenshtein(a, b) {
-        const dp = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
-        for (let i = 0; i <= a.length; i++) dp[i][0] = i;
-        for (let j = 0; j <= b.length; j++) dp[0][j] = j;
-        for (let i = 1; i <= a.length; i++) {
-          for (let j = 1; j <= b.length; j++) {
-            dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-          }
-        }
-        return dp[a.length][b.length];
-      }
+  document.getElementById("auditBtn").addEventListener("click", () => {
+    const box = document.getElementById("footprintResult"); box.style.display = "block"; box.textContent = "";
+    const ul = document.createElement("ul"); ul.className = "reasons";
+    ["ভাষা: " + navigator.language, "টাইমজোন: " + Intl.DateTimeFormat().resolvedOptions().timeZone, "কুকি: " + (navigator.cookieEnabled ? "চালু" : "বন্ধ"), "বায়োমেট্রিক: " + (window.PublicKeyCredential ? "সাপোর্ট আছে" : "নেই")].forEach(i => { const li = document.createElement("li"); li.textContent = i; ul.appendChild(li); });
+    box.appendChild(ul);
+  });
 
-      function normalizeHomoglyphs(s) {
-        return s.toLowerCase().replace(/0/g, 'o').replace(/1/g, 'l').replace(/3/g, 'e').replace(/4/g, 'a').replace(/5/g, 's').replace(/7/g, 't').replace(/rn/g, 'm');
-      }
+  function getHistory() { try { return JSON.parse(localStorage.getItem("sh_hist") || "[]"); } catch { return []; } }
+  function saveHistory(text, score) { const h = getHistory(); h.unshift({ text: text.slice(0, 100), score, time: new Date().toLocaleTimeString() }); localStorage.setItem("sh_hist", JSON.stringify(h.slice(0, 30))); renderHistory(); }
+  function renderHistory() {
+    const h = getHistory(), list = document.getElementById("historyList"); list.textContent = "";
+    if (!h.length) { list.textContent = "কোনো হিস্ট্রি নেই।"; return; }
+    h.forEach(x => { const d = document.createElement("div"); d.className = "history-item"; d.textContent = `[${x.time}] স্কোর ${x.score}/100 — ${x.text}`; list.appendChild(d); });
+  }
+  document.getElementById("clearHistoryBtn").addEventListener("click", () => { localStorage.removeItem("sh_hist"); renderHistory(); });
+  renderHistory();
 
-      function analyzeUrl(rawInput) {
-        const trimmed = String(rawInput || '').trim();
-        let score = 0;
-        const reasons = [];
-        if (!trimmed) return { score: 0, reasons: [], target: '' };
+  function scanUrlText(raw) {
+    const input = (raw || "").trim(); if (!input) return;
+    let score = 0; const reasons = [];
+    if (/javascript:|data:|vbscript:/i.test(input)) { score += 65; reasons.push("বিপজ্জনক প্রোটোকল।"); }
+    if (/http:\/\//i.test(input)) { score += 20; reasons.push("অনিরাপদ HTTP লিংক।"); }
+    if (/\]\(http|\s{2,}/.test(input)) { score += 40; reasons.push("অস্বাভাবিক URL ফরম্যাট।"); }
+    if (/(free|offer|win|gift|verify|login|otp|pin|bkash|nagad|claim|prize)/i.test(input)) { score += 35; reasons.push("প্রতারণামূলক শব্দ পাওয়া গেছে।"); }
+    score = Math.min(100, score); saveHistory(input, score);
+    const box = document.getElementById("phishResult"), badge = document.getElementById("riskBadge"), list = document.getElementById("riskReasons");
+    box.style.display = "block"; list.textContent = "";
+    document.getElementById("riskScoreText").textContent = "ঝুঁকি স্কোর: " + score + " / 100";
+    badge.className = "risk-badge " + (score >= 55 ? "risk-high" : score >= 25 ? "risk-warn" : "risk-safe");
+    badge.textContent = score >= 55 ? "উচ্চ ঝুঁকি — ক্লিক করবেন না!" : score >= 25 ? "মাঝারি ঝুঁকি" : "প্রাথমিকভাবে নিরাপদ";
+    (reasons.length ? reasons : ["সন্দেহজনক কিছু পাওয়া যায়নি।"]).forEach(r => { const li = document.createElement("li"); li.textContent = r; list.appendChild(li); });
+  }
+  document.getElementById("scanBtn").addEventListener("click", () => scanUrlText(document.getElementById("urlInput").value));
+  document.getElementById("clearUrlBtn").addEventListener("click", () => { document.getElementById("urlInput").value = ""; document.getElementById("phishResult").style.display = "none"; });
+  document.getElementById("demoScamBtn").addEventListener("click", () => { const s = "http://free-bkash-offer-login-verify.xyz/claim"; document.getElementById("urlInput").value = s; scanUrlText(s); });
 
-        let normalized = trimmed;
-        const hasScheme = /^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(normalized) ||
-          /^(javascript|data|vbscript|file|blob|ftp|mailto):/i.test(normalized);
-        if (!hasScheme) {
-          normalized = 'http://' + normalized;
-          reasons.push({ sev: 'medium', text: 'প্রোটোকল (https://) উল্লেখ করা হয়নি — নিরাপদ সংযোগ নিশ্চিত নয়।' });
-          score += 10;
-        }
+  let qrCam = null;
+  function handleQr(t) { document.getElementById("urlInput").value = t; document.querySelector('nav button[data-tab="phishing"]').click(); scanUrlText(t); }
+  document.getElementById("startCamBtn").addEventListener("click", async () => { if (!window.Html5Qrcode) return; if (!qrCam) qrCam = new Html5Qrcode("qr-reader"); try { await qrCam.start({ facingMode: "environment" }, { fps: 10, qrbox: 220 }, txt => { qrCam.stop(); handleQr(txt); }); } catch { alert("ক্যামেরা চালু হয়নি।"); } });
+  document.getElementById("stopCamBtn").addEventListener("click", () => qrCam && qrCam.stop().catch(() => {}));
+  document.getElementById("qrFileInput").addEventListener("change", async e => { const f = e.target.files[0]; if (!f || !window.Html5Qrcode) return; try { handleQr(await new Html5Qrcode("qr-reader").scanFile(f, true)); } catch { alert("QR পাওয়া যায়নি।"); } });
+  document.getElementById("qrGenBtn").addEventListener("click", () => { const v = document.getElementById("qrGenInput").value.trim(), o = document.getElementById("qr-output"); if (!v || !window.QRCode) return; o.textContent = ""; o.style.display = "flex"; new QRCode(o, { text: v, width: 180, height: 180 }); });
 
-        let u;
-        try { u = new URL(normalized); }
-        catch (e) {
-          return { score: 65, target: trimmed, reasons: [{ sev: 'high', text: 'URL-এর ফরম্যাট অস্বাভাবিক বা অবৈধ — এটি লিংক লুকানোর চেষ্টা হতে পারে।' }] };
-        }
+  document.getElementById("checkPassBtn").addEventListener("click", () => { const p = document.getElementById("passInput").value, b = document.getElementById("passResult"); b.style.display = "block"; let s = 0; if (p.length >= 8) s++; if (p.length >= 12) s++; if (/[A-Z]/.test(p) && /[a-z]/.test(p)) s++; if (/\d/.test(p)) s++; if (/[^A-Za-z0-9]/.test(p)) s++; b.textContent = s >= 4 ? "শক্তিশালী (Strong)" : s >= 2 ? "মাঝারি (Medium)" : "দুর্বল (Weak)"; });
+  document.getElementById("genPassBtn").addEventListener("click", () => { const c = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%^&*"; let o = ""; const a = new Uint32Array(18); crypto.getRandomValues(a); a.forEach(n => o += c[n % c.length]); document.getElementById("passInput").type = "text"; document.getElementById("passInput").value = o; const b = document.getElementById("passResult"); b.style.display = "block"; b.textContent = "তৈরি পাসওয়ার্ড: " + o; });
+  document.getElementById("breachCheckBtn").addEventListener("click", async () => { const p = document.getElementById("passInput").value, b = document.getElementById("passResult"); if (!p) return; b.style.display = "block"; b.textContent = "চেক হচ্ছে..."; try { const buf = await crypto.subtle.digest("SHA-1", new TextEncoder().encode(p)); const h = Array.from(new Uint8Array(buf)).map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase(); const txt = await (await fetch("https://api.pwnedpasswords.com/range/" + h.slice(0, 5))).text(); const f = txt.split("\n").find(l => l.startsWith(h.slice(5))); b.textContent = f ? "সতর্কতা: পূর্বে " + f.split(":")[1].trim() + " বার ফাঁস হয়েছে!" : "নিরাপদ: পরিচিত লিকে নেই।"; } catch { b.textContent = "চেক করা যায়নি।"; } });
+  document.getElementById("checkCodeBtn").addEventListener("click", () => { const c = document.getElementById("codeInput").value, b = document.getElementById("codeResult"); b.style.display = "block"; const a = []; if (/password\s*=\s*["']|api[_-]?key\s*=\s*["']/i.test(c)) a.push("হার্ডকোডেড পাসওয়ার্ড/Key!"); if (/\b(eval|exec|system|shell_exec)\s*\(/i.test(c)) a.push("বিপজ্জনক ফাংশন!"); if (/innerHTML\s*=/.test(c)) a.push("XSS ঝুঁকি!"); if (/SELECT\s+.*FROM\s+.*\+/i.test(c)) a.push("SQL Injection!"); b.textContent = a.length ? "সতর্কতা: " + a.join(" | ") : "কোনো সাধারণ ত্রুটি নেই।"; });
 
-        if (!['http:', 'https:'].includes(u.protocol)) {
-          return {
-            score: 90,
-            target: trimmed,
-            reasons: [{ sev: 'high', text: `বিপজ্জনক প্রোটোকল (${u.protocol}) শনাক্ত হয়েছে — এটি ব্রাউজারে ক্ষতিকর কোড রান করার চেষ্টা হতে পারে।` }]
-          };
-        }
-
-        const host = u.hostname.toLowerCase();
-        const pathAndQuery = (u.pathname + u.search + u.hash).toLowerCase();
-
-        if (u.protocol === 'http:') { score += 18; reasons.push({ sev: 'medium', text: 'এনক্রিপশনবিহীন HTTP সংযোগ ব্যবহার করছে (HTTPS নয়)।' }); }
-        if (u.username || u.password || trimmed.includes('@')) { score += 35; reasons.push({ sev: 'high', text: 'লিংকে "@" চিহ্ন রয়েছে — আসল ডোমেইন লুকানোর কৌশল।' }); }
-        if (/^\d{1,3}(\.\d{1,3}){3}$/.test(host) || /^\[.*\]$/.test(host)) { score += 35; reasons.push({ sev: 'high', text: 'ডোমেইন নামের বদলে সরাসরি IP ঠিকানা ব্যবহার করা হয়েছে।' }); }
-        if (host.includes('xn--')) { score += 30; reasons.push({ sev: 'high', text: 'Punycode (xn--) ডোমেইন শনাক্ত — দেখতে আসল সাইটের মতো কিন্তু ভিন্ন অক্ষর।' }); }
-        if (shorteners.includes(host)) { score += 22; reasons.push({ sev: 'medium', text: `সংক্ষিপ্ত লিংক (${host}) — চূড়ান্ত গন্তব্য লুকানো আছে।` }); }
-
-        const parts = host.split('.');
-        const tld = parts[parts.length - 1] || '';
-        const domainCore = parts.length >= 2 ? parts[parts.length - 2] : host;
-
-        if (riskyTlds.includes(tld)) { score += 22; reasons.push({ sev: 'medium', text: `ফিশিংয়ে বহুল ব্যবহৃত ডোমেইন এক্সটেনশন (.${tld})।` }); }
-        if (parts.length >= 4) { score += 15; reasons.push({ sev: 'medium', text: `অতিরিক্ত সাবডোমেইন (${toBn(parts.length - 2)}টি) রয়েছে।` }); }
-        if (trimmed.length > 85) { score += 8; reasons.push({ sev: 'low', text: `লিংকটি বেশ দীর্ঘ (${toBn(trimmed.length)} অক্ষর)।` }); }
-
-        const cleanHost = normalizeHomoglyphs(host);
-        const coreClean = normalizeHomoglyphs(domainCore);
-        let brandFlagged = false;
-        for (const brand of knownBrands) {
-          if (host === brand + '.com' || host === 'www.' + brand + '.com' || host.endsWith('.' + brand + '.com') ||
-              (brand === 'bkash' && (host === 'bkash.com' || host.endsWith('.bkash.com'))) ||
-              (brand === 'nagad' && (host === 'nagad.com.bd' || host.endsWith('.nagad.com.bd'))) ||
-              (brand === 'dutchbangla' && host.endsWith('dutchbanglabank.com'))) continue;
-          if (cleanHost.includes(brand) && !brandFlagged) {
-            brandFlagged = true; score += 32;
-            reasons.push({ sev: 'high', text: `নকল ব্র্যান্ড ছদ্মবেশ: "${brand}" নামটি অফিশিয়াল নয় এমন ডোমেইনে (${host}) ব্যবহৃত হয়েছে।` });
-          } else if (!brandFlagged && coreClean.length >= 4 && Math.abs(coreClean.length - brand.length) <= 1 && levenshtein(coreClean, brand) === 1) {
-            brandFlagged = true; score += 34;
-            reasons.push({ sev: 'high', text: `Typosquatting সন্দেহ: "${domainCore}" শব্দটি "${brand}"-এর মতো দেখতে কিন্তু বানান ভিন্ন।` });
-          }
-        }
-
-        const matchedKw = urlKeywords.filter(k => pathAndQuery.includes(k) || host.includes(k));
-        if (matchedKw.length >= 2) { score += 20; reasons.push({ sev: 'medium', text: `সংবেদনশীল কীওয়ার্ড পাওয়া গেছে: ${matchedKw.slice(0, 5).join(', ')}।` }); }
-        else if (matchedKw.length === 1 && score > 0) { score += 8; reasons.push({ sev: 'low', text: `লগইন/যাচাইকরণ-সংক্রান্ত শব্দ রয়েছে: ${matchedKw[0]}।` }); }
-
-        if (reasons.length === 0) reasons.push({ sev: 'safe', text: 'HTTPS ব্যবহার করছে এবং কোনো পরিচিত ফিশিং প্যাটার্ন শনাক্ত হয়নি।' });
-        return { score: Math.min(100, score), target: trimmed, reasons };
-      }
-
-      function analyzeMessage(text) {
-        const t = String(text || '').trim();
-        let score = 0;
-        const reasons = [];
-        const rules = [
-          { sev: 'high', pts: 30, label: 'PIN / OTP / পাসওয়ার্ড চাওয়া হয়েছে — কোনো বৈধ প্রতিষ্ঠান কখনোই এগুলো চায় না।', re: /(otp|ওটিপি|পিন\s*নম্বর|pin\s*number|পাসওয়ার্ড|password|cvv|গোপন\s*কোড|ভেরিফিকেশন\s*কোড|verification\s*code|পিনটি\s*দিন|কোডটি\s*পাঠান|otp\s*দিন)/i },
-          { sev: 'medium', pts: 20, label: 'তাড়াহুড়ো বা ভয় দেখানো ভাষা রয়েছে (Account Block/Urgency কৌশল)।', re: /(জরুরি|এখনই|তাৎক্ষণিক|বন্ধ\s*হয়ে\s*যাবে|ব্লক\s*হয়ে|স্থগিত|২৪\s*ঘন্টা|24\s*hours|immediately|urgent|suspended|action\s*required|last\s*warning|সতর্কতা)/i },
-          { sev: 'medium', pts: 22, label: 'লটারি, পুরস্কার বা অবাস্তব আর্থিক প্রলোভন শনাক্ত হয়েছে।', re: /(লটারি|জিতেছেন|পুরস্কার|বোনাস|ফ্রি\s*টাকা|ক্যাশব্যাক|অনুদান|winner|lottery|jackpot|prize|claim\s*now|congratulations|free\s*gift|রিফান্ড)/i },
-          { sev: 'medium', pts: 18, label: 'বিকাশ/নগদ/ব্যাংক বা সরকারি প্রতিষ্ঠানের ছদ্মবেশ নেওয়ার ইঙ্গিত রয়েছে।', re: /(বিকাশ\s*(অফিস|হেল্পলাইন|এজেন্ট|কর্তৃপক্ষ)|নগদ\s*(অফিস|হেল্পলাইন|কর্তৃপক্ষ)|রকেট\s*অফিস|বাংলাদেশ\s*ব্যাংক|bkash\s*(support|office|team)|nagad\s*(support|office))/i },
-          { sev: 'medium', pts: 16, label: 'ভুল করে টাকা পাঠানো বা ফেরত চাওয়ার পরিচিত প্রতারণা ধরন।', re: /(ভুল\s*করে\s*টাকা|ভুলবশত|ফেরত\s*পাঠান|সেন্ড\s*মানি\s*করুন|ফি\s*পাঠান|চার্জ\s*দিতে\s*হবে|processing\s*fee)/i },
-          { sev: 'low', pts: 10, label: 'সন্দেহজনক ব্যক্তিগত কল/হোয়াটসঅ্যাপে যোগাযোগ করার নির্দেশনা রয়েছে।', re: /(whatsapp\s*করুন|এই\s*নম্বরে\s*কল|কল\s*ব্যাক|01[3-9]\d{8})/i }
-        ];
-        for (const r of rules) { if (r.re.test(t)) { score += r.pts; reasons.push({ sev: r.sev, text: r.label }); } }
-
-        const urlRegex = /(https?:\/\/[^\s<>'"]+|javascript:[^\s<>'"]+|www\.[^\s<>'"]+|\b[a-zA-Z0-9-]+\.(?:xyz|top|click|tk|ml|gq|buzz|com|net|org|bd)(?:\/[^\s<>'"]*)?)/gi;
-        const foundUrls = Array.from(new Set((t.match(urlRegex) || []).map(s => s.replace(/[.,;:!?)]+$/, ''))));
-        const embeddedResults = foundUrls.map(u => ({ url: u, res: analyzeUrl(u) }));
-
-        if (embeddedResults.length > 0) {
-          const maxUrlScore = Math.max(...embeddedResults.map(e => e.res.score));
-          if (maxUrlScore >= 45) { score += Math.round(maxUrlScore * 0.55); reasons.push({ sev: 'high', text: `মেসেজের ভেতরে উচ্চ-ঝুঁকির লিংক পাওয়া গেছে (সর্বোচ্চ স্কোর: ${toBn(maxUrlScore)})।` }); }
-          else if (maxUrlScore >= 20) { score += Math.round(maxUrlScore * 0.35); reasons.push({ sev: 'medium', text: 'মেসেজের ভেতরে সতর্কতাযোগ্য লিংক রয়েছে।' }); }
-        }
-        if (reasons.length === 0) reasons.push({ sev: 'safe', text: 'মেসেজে কোনো পরিচিত স্ক্যাম বা ওটিপি চাওয়ার লক্ষণ পাওয়া যায়নি।' });
-        return { score: Math.min(100, score), target: t.slice(0, 140) + (t.length > 140 ? '…' : ''), reasons, embeddedResults };
-      }
-
-      let phishHistory = storageGet('shurokkha_phish_history', []);
-      function savePhishHistory(type, target, score) {
-        phishHistory = [{ type, target: target.slice(0, 80), score, time: new Date().toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit' }) }, ...phishHistory].slice(0, 6);
-        storageSet('shurokkha_phish_history', phishHistory);
-        renderPhishHistory();
-      }
-      function renderPhishHistory() {
-        const wrap = document.getElementById('phish-history-wrap');
-        const list = document.getElementById('phish-history-list');
-        if (phishHistory.length === 0) { wrap.classList.add('hidden'); return; }
-        wrap.classList.remove('hidden');
-        list.innerHTML = phishHistory.map(h => {
-          const cls = h.score >= 55 ? 'badge-danger' : h.score >= 22 ? 'badge-warn' : 'badge-safe';
-          return `<div class="sub-surface rounded-lg px-3 py-2 flex items-center justify-between gap-2">
-            <div class="min-w-0 truncate"><span class="text-[var(--muted-foreground)] mr-1.5">[${escapeHtml(h.type)}]</span><span class="mono-scroll">${escapeHtml(h.target)}</span></div>
-            <div class="flex items-center gap-2 shrink-0"><span class="text-[var(--muted-foreground)] hidden sm:inline">${escapeHtml(h.time)}</span><span class="${cls} px-2 py-0.5 rounded-full font-semibold">${toBn(h.score)}</span></div>
-          </div>`;
-        }).join('');
-      }
-      document.getElementById('phish-history-clear').addEventListener('click', () => {
-        phishHistory = []; storageSet('shurokkha_phish_history', []); renderPhishHistory(); showToast('হিস্ট্রি মুছে ফেলা হয়েছে');
-      });
-
-      function renderPhishingResult(res, typeLabel) {
-        const panel = document.getElementById('phish-result');
-        panel.classList.remove('hidden');
-        const badge = document.getElementById('phish-badge');
-        const title = document.getElementById('phish-verdict-title');
-        const ring = document.getElementById('phish-ring');
-        const adviceEl = document.getElementById('phish-advice');
-
-        document.getElementById('phish-score').textContent = toBn(res.score);
-        document.getElementById('phish-target').textContent = res.target;
-        ring.style.strokeDashoffset = String((2 * Math.PI * 23) * (1 - res.score / 100));
-
-        if (res.score >= 55) {
-          badge.className = 'badge-danger px-2.5 py-0.5 rounded-full text-xs font-semibold';
-          badge.textContent = 'উচ্চ ঝুঁকি'; title.textContent = 'প্রতারণা বা ফিশিংয়ের প্রবল আশঙ্কা'; ring.style.stroke = 'var(--error)';
-          adviceEl.innerHTML = '<p><strong>১. লিংকে ক্লিক করবেন না</strong> এবং কোনো তথ্য দেবেন না।</p><p>২. নম্বরটি ব্লক করুন ও স্ক্রিনশট রেখে দিন।</p>';
-        } else if (res.score >= 22) {
-          badge.className = 'badge-warn px-2.5 py-0.5 rounded-full text-xs font-semibold';
-          badge.textContent = 'সতর্কতা প্রয়োজন'; title.textContent = 'সন্দেহজনক লক্ষণ শনাক্ত হয়েছে'; ring.style.stroke = 'var(--warning)';
-          adviceEl.innerHTML = '<p>১. সরাসরি লিংকে লগইন না করে নিজে ব্রাউজারে অফিশিয়াল ঠিকানা লিখে ঢুকুন।</p><p>২. নিশ্চিত না হয়ে কোনো পেমেন্ট বা কোড শেয়ার করবেন না।</p>';
-        } else {
-          badge.className = 'badge-safe px-2.5 py-0.5 rounded-full text-xs font-semibold';
-          badge.textContent = 'কম ঝুঁকি'; title.textContent = 'স্পষ্ট কোনো ফিশিং লক্ষণ পাওয়া যায়নি'; ring.style.stroke = 'var(--success)';
-          adviceEl.innerHTML = '<p>হিউরিস্টিক পরীক্ষায় নিরাপদ মনে হচ্ছে। তবে লগইন করার আগে সর্বদা অ্যাড্রেস বার নিজে যাচাই করুন।</p>';
-        }
-
-        document.getElementById('phish-reasons').innerHTML = res.reasons.map(r => {
-          const cls = r.sev === 'high' ? 'badge-danger' : r.sev === 'medium' ? 'badge-warn' : r.sev === 'low' ? 'badge-info' : 'badge-safe';
-          const lbl = r.sev === 'high' ? 'গুরুত্বপূর্ণ' : r.sev === 'medium' ? 'সতর্কতা' : r.sev === 'low' ? 'নোট' : 'নিরাপদ';
-          return `<li class="flex items-start gap-2"><span class="${cls} px-1.5 py-0.5 rounded text-xs shrink-0">${lbl}</span><span class="leading-relaxed">${escapeHtml(r.text)}</span></li>`;
-        }).join('');
-
-        const embWrap = document.getElementById('phish-embedded-urls-wrap');
-        if (res.embeddedResults && res.embeddedResults.length > 0) {
-          embWrap.classList.remove('hidden');
-          document.getElementById('phish-embedded-urls').innerHTML = res.embeddedResults.map(e => {
-            const cls = e.res.score >= 55 ? 'badge-danger' : e.res.score >= 22 ? 'badge-warn' : 'badge-safe';
-            return `<div class="sub-surface rounded-lg px-3 py-2 flex flex-wrap items-center justify-between gap-2"><span class="mono-scroll break-all">${escapeHtml(e.url)}</span><span class="${cls} px-2 py-0.5 rounded-full shrink-0">স্কোর: ${toBn(e.res.score)}</span></div>`;
-          }).join('');
-        } else { embWrap.classList.add('hidden'); }
-
-        if (typeLabel) savePhishHistory(typeLabel, res.target, res.score);
-      }
-
-      const urlModeBtn = document.getElementById('phish-mode-url');
-      const msgModeBtn = document.getElementById('phish-mode-msg');
-      function setPhishMode(mode) {
-        const isUrl = mode === 'url';
-        document.getElementById('phish-url-box').classList.toggle('hidden', !isUrl);
-        document.getElementById('phish-msg-box').classList.toggle('hidden', isUrl);
-        urlModeBtn.style.backgroundColor = isUrl ? 'var(--primary)' : 'transparent';
-        urlModeBtn.style.color = isUrl ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
-        msgModeBtn.style.backgroundColor = !isUrl ? 'var(--primary)' : 'transparent';
-        msgModeBtn.style.color = !isUrl ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
-      }
-      urlModeBtn.addEventListener('click', () => setPhishMode('url'));
-      msgModeBtn.addEventListener('click', () => setPhishMode('msg'));
-      document.getElementById('phish-clear-btn').addEventListener('click', () => {
-        document.getElementById('phish-url-input').value = '';
-        document.getElementById('phish-result').classList.add('hidden');
-      });
-      document.getElementById('phish-msg-clear-btn').addEventListener('click', () => {
-        document.getElementById('phish-msg-input').value = '';
-        document.getElementById('phish-result').classList.add('hidden');
-      });
-      document.getElementById('phish-url-scan').addEventListener('click', () => {
-        const val = document.getElementById('phish-url-input').value.trim();
-        if (!val) { showToast('অনুগ্রহ করে একটি URL লিখুন'); return; }
-        renderPhishingResult(analyzeUrl(val), 'URL');
-      });
-      document.getElementById('phish-url-input').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('phish-url-scan').click(); });
-      document.getElementById('phish-msg-scan').addEventListener('click', () => {
-        const val = document.getElementById('phish-msg-input').value.trim();
-        if (!val) { showToast('অনুগ্রহ করে একটি মেসেজ পেস্ট করুন'); return; }
-        renderPhishingResult(analyzeMessage(val), 'মেসেজ');
-      });
-      document.querySelectorAll('[data-sample-url]').forEach(btn => btn.addEventListener('click', () => {
-        setPhishMode('url'); document.getElementById('phish-url-input').value = btn.dataset.sampleUrl;
-        renderPhishingResult(analyzeUrl(btn.dataset.sampleUrl), 'URL');
-      }));
-      const sampleMessages = {
-        bkash: 'জরুরি বিজ্ঞপ্তি! আপনার বিকাশ অ্যাকাউন্ট ২৪ ঘন্টার মধ্যে ব্লক হয়ে যাবে। এখনই চালু রাখতে http://bkash-kyc-update.xyz/otp লিংকে গিয়ে আপনার পিন নম্বর ও ওটিপি দিন।',
-        lottery: 'অভিনন্দন! আপনি বাংলাদেশ লটারি থেকে ৫০,০০০ টাকা পুরস্কার জিতেছেন। বোনাস ক্লেইম করতে দ্রুত ৫০০ টাকা প্রসেসিং ফি পাঠান: bit.ly/claim-prize-bd',
-        safe: 'আসসালামু আলাইকুম, আগামীকাল সকাল ১০টায় আমাদের টিম মিটিং রয়েছে। ধন্যবাদ।'
-      };
-      document.querySelectorAll('[data-sample-msg]').forEach(btn => btn.addEventListener('click', () => {
-        setPhishMode('msg'); const txt = sampleMessages[btn.dataset.sampleMsg] || '';
-        document.getElementById('phish-msg-input').value = txt; renderPhishingResult(analyzeMessage(txt), 'মেসেজ');
-      }));
-
-      // ---------- Module 2: Security Log Monitor ----------
-      const sampleLogs = {
-        mixed: [
-          '103.145.12.8 - - [29/Dec/2026:09:12:01 +0600] "GET / HTTP/1.1" 200 4120 "-" "Mozilla/5.0"',
-          '185.220.101.45 - - [29/Dec/2026:09:12:04 +0600] "GET /products?id=1%27%20UNION%20SELECT%20username,password%20FROM%20users-- HTTP/1.1" 403 310 "-" "sqlmap/1.7"',
-          '185.220.101.45 - - [29/Dec/2026:09:12:07 +0600] "GET /search?q=<script>alert(1)<\/script> HTTP/1.1" 400 220 "-" "Mozilla/5.0"',
-          '45.155.205.9 - - [29/Dec/2026:09:12:10 +0600] "GET /.env HTTP/1.1" 404 150 "-" "python-requests/2.31"',
-          '45.155.205.9 - - [29/Dec/2026:09:12:11 +0600] "GET /../../etc/passwd HTTP/1.1" 403 180 "-" "Nikto/2.1.6"',
-          '91.240.118.172 - - [29/Dec/2026:09:12:15 +0600] "POST /api/login HTTP/1.1" 401 95 "-" "python-urllib"',
-          '91.240.118.172 - - [29/Dec/2026:09:12:16 +0600] "POST /api/login HTTP/1.1" 401 95 "-" "python-urllib"',
-          '91.240.118.172 - - [29/Dec/2026:09:12:17 +0600] "POST /api/login HTTP/1.1" 401 95 "-" "python-urllib"'
-        ].join('\n'),
-        ssh: [
-          'Dec 29 09:01:02 server sshd[1201]: Failed password for invalid user admin from 194.26.135.82 port 41202 ssh2',
-          'Dec 29 09:01:04 server sshd[1203]: Failed password for root from 194.26.135.82 port 41209 ssh2',
-          'Dec 29 09:01:06 server sshd[1205]: Failed password for root from 194.26.135.82 port 41215 ssh2',
-          'Dec 29 09:01:12 server sshd[1210]: Accepted publickey for deploy from 103.145.12.8 port 53211 ssh2'
-        ].join('\n'),
-        clean: [
-          '203.112.194.14 - - [29/Dec/2026:09:10:01 +0600] "GET / HTTP/1.1" 200 5210 "-" "Mozilla/5.0"',
-          '103.145.12.8 - - [29/Dec/2026:09:10:05 +0600] "GET /assets/app.js HTTP/1.1" 200 18420 "-" "Mozilla/5.0"'
-        ].join('\n')
-      };
-
-      const logPatterns = [
-        { type: 'SQL Injection', sev: 'critical', re: /(union\s+select|or\s+1\s*=\s*1|drop\s+table|xp_cmdshell|information_schema|sleep\(\d|(%27|')\s*(or|union|--)|sqlmap)/i },
-        { type: 'Command Injection', sev: 'critical', re: /(;\s*(cat|ls|whoami|id|bash|sh|nc|wget|curl)|\|\s*(whoami|cat|id)|\/etc\/shadow)/i },
-        { type: 'XSS Attempt', sev: 'high', re: /(<script|%3cscript|javascript:|onerror\s*=|onload\s*=|alert\s*\(|document\.cookie)/i },
-        { type: 'Path Traversal', sev: 'high', re: /(\.\.\/|\.\.\\|%2e%2e|\/etc\/passwd|\/\.env|\/\.git\/config)/i },
-        { type: 'Scanner / Admin Probe', sev: 'medium', re: /(\/wp-login\.php|\/wp-admin|\/phpmyadmin|\/admin\/config|nikto|nmap|hydra|acunetix|dirbuster)/i }
-      ];
-
-      let lastLogEvents = [], lastLogIps = [];
-
-      function extractIp(line) {
-        // Strict IPv4 validation (0-255 octets)
-        const v4 = line.match(/\b(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})\b/);
-        if (v4 && v4.slice(1, 5).map(Number).every(n => n >= 0 && n <= 255)) return v4[0];
-        // Full 8-group IPv6 (avoids matching HH:MM:SS timestamps like 09:12:01)
-        const v6Full = line.match(/(?<![:\w])(?:[0-9a-fA-F]{1,4}:){7}[0-9a-fA-F]{1,4}(?![:\w])/);
-        if (v6Full) return v6Full[0];
-        // Compressed IPv6 containing '::'
-        const v6Comp = line.match(/(?<![:\w])(?:(?:[0-9a-fA-F]{1,4}:){1,6}:[0-9a-fA-F]{0,4}|:(?::[0-9a-fA-F]{1,4}){1,6})(?![:\w])/);
-        if (v6Comp && v6Comp[0].length > 2) return v6Comp[0];
-        return 'অজানা';
-      }
-
-      function fwCommand(ip, fmt) {
-        const isV6 = ip.includes(':');
-        if (fmt === 'nginx') return `deny ${ip};`;
-        if (fmt === 'iptables') return `sudo ${isV6 ? 'ip6tables' : 'iptables'} -A INPUT -s ${ip} -j DROP`;
-        return `sudo ufw deny from ${ip}`;
-      }
-
-      function runLogAnalysis() {
-        const raw = document.getElementById('log-input').value;
-        if (!raw.trim()) { showToast('প্রথমে কিছু লগ পেস্ট করুন বা নমুনা বেছে নিন'); return; }
-        const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-        const events = [], authFailures = new Map(), ipStats = new Map(), typeCounts = new Map();
-
-        lines.forEach((line, idx) => {
-          const lineNo = idx + 1;
-          let decoded = line;
-          try { decoded = decodeURIComponent(line.replace(/\+/g, ' ')); } catch (e) {}
-          const ip = extractIp(line);
-          for (const pat of logPatterns) {
-            if (pat.re.test(decoded) || pat.re.test(line)) {
-              events.push({ lineNo, sev: pat.sev, type: pat.type, ip, text: line });
-              typeCounts.set(pat.type, (typeCounts.get(pat.type) || 0) + 1);
-              if (ip !== 'অজানা') {
-                if (!ipStats.has(ip)) ipStats.set(ip, { count: 0, types: new Set() });
-                ipStats.get(ip).count++; ipStats.get(ip).types.add(pat.type);
-              }
-            }
-          }
-          if (/(Failed password|Invalid user|" 401 |" 403 )/i.test(line) && ip !== 'অজানা') {
-            if (!authFailures.has(ip)) authFailures.set(ip, []);
-            authFailures.get(ip).push({ lineNo, line });
-          }
-        });
-
-        authFailures.forEach((arr, ip) => {
-          if (arr.length >= 3) {
-            typeCounts.set('Brute-Force', (typeCounts.get('Brute-Force') || 0) + arr.length);
-            if (!ipStats.has(ip)) ipStats.set(ip, { count: 0, types: new Set() });
-            ipStats.get(ip).count += arr.length; ipStats.get(ip).types.add('Brute-Force');
-            arr.forEach(item => events.push({ lineNo: item.lineNo, sev: 'high', type: 'Brute-Force', ip, text: item.line }));
-          }
-        });
-
-        events.sort((a, b) => a.lineNo - b.lineNo);
-        lastLogEvents = events;
-        lastLogIps = Array.from(ipStats.entries()).map(([ip, st]) => ({ ip, count: st.count, types: Array.from(st.types) })).sort((a, b) => b.count - a.count);
-
-        document.getElementById('log-results').classList.remove('hidden');
-        document.getElementById('log-export-btn').classList.remove('hidden');
-        document.getElementById('log-export-json-btn').classList.remove('hidden');
-        document.getElementById('log-kpi-total').textContent = toBn(lines.length);
-        document.getElementById('log-kpi-threats').textContent = toBn(events.length);
-        document.getElementById('log-kpi-critical').textContent = toBn(events.filter(e => e.sev === 'critical' || e.sev === 'high').length);
-        document.getElementById('log-kpi-ips').textContent = toBn(lastLogIps.length);
-
-        const chartEl = document.getElementById('log-chart');
-        const entries = Array.from(typeCounts.entries()).sort((a, b) => b[1] - a[1]);
-        if (entries.length === 0) {
-          chartEl.innerHTML = '<div class="sub-surface rounded-lg p-4 text-center text-[var(--muted-foreground)]">কোনো পরিচিত আক্রমণের ধরন শনাক্ত হয়নি।</div>';
-        } else {
-          const maxVal = Math.max(...entries.map(e => e[1]));
-          const colors = ['var(--error)', 'var(--warning)', 'var(--primary)', 'var(--accent)', 'var(--success)'];
-          chartEl.innerHTML = entries.map(([name, cnt], i) => `<div class="space-y-1">
-            <div class="flex justify-between"><span>${escapeHtml(name)}</span><span class="tabular-nums font-medium">${toBn(cnt)}</span></div>
-            <div class="w-full h-2 rounded-full progress-track overflow-hidden"><div class="h-full rounded-full" style="width:${Math.max(6, Math.round((cnt / maxVal) * 100))}%; background-color:${colors[i % colors.length]};"></div></div>
-          </div>`).join('');
-        }
-        renderLogIps(); renderLogEvents();
-      }
-
-      function renderLogIps() {
-        const fmt = document.getElementById('log-fw-format').value;
-        const tbody = document.getElementById('log-ip-tbody');
-        if (lastLogIps.length === 0) { tbody.innerHTML = '<tr><td colspan="4" class="py-4 text-center text-[var(--muted-foreground)]">কোনো সন্দেহজনক IP শনাক্ত হয়নি।</td></tr>'; return; }
-        tbody.innerHTML = lastLogIps.slice(0, 10).map(item => `<tr>
-          <td class="py-2 pr-3 mono-scroll font-medium">${escapeHtml(item.ip)}</td>
-          <td class="py-2 pr-3 tabular-nums">${toBn(item.count)}</td>
-          <td class="py-2 pr-3 text-[var(--muted-foreground)]">${escapeHtml(item.types.join(', '))}</td>
-          <td class="py-2 text-right"><button type="button" data-copy-cmd="${escapeHtml(fwCommand(item.ip, fmt))}" class="btn-secondary rounded px-2 py-1 text-xs">কপি</button></td>
-        </tr>`).join('');
-        tbody.querySelectorAll('[data-copy-cmd]').forEach(btn => btn.addEventListener('click', () => copyText(btn.dataset.copyCmd, 'ব্লক রুল কপি হয়েছে')));
-      }
-
-      function renderLogEvents() {
-        const sev = document.getElementById('log-filter-sev').value;
-        const q = document.getElementById('log-filter-q').value.trim().toLowerCase();
-        const filtered = lastLogEvents.filter(e => (sev === 'all' || e.sev === sev) && (!q || e.ip.toLowerCase().includes(q) || e.type.toLowerCase().includes(q) || e.text.toLowerCase().includes(q)));
-        const tbody = document.getElementById('log-events-tbody');
-        if (filtered.length === 0) { tbody.innerHTML = '<tr><td colspan="5" class="py-4 text-center text-[var(--muted-foreground)]">কোনো ঝুঁকিপূর্ণ লগ পাওয়া যায়নি।</td></tr>'; return; }
-        tbody.innerHTML = filtered.slice(0, 150).map(e => {
-          const badge = e.sev === 'critical' ? '<span class="badge-danger px-2 py-0.5 rounded-full">ক্রিটিক্যাল</span>' : e.sev === 'high' ? '<span class="badge-warn px-2 py-0.5 rounded-full">উচ্চ</span>' : '<span class="badge-info px-2 py-0.5 rounded-full">মাঝারি</span>';
-          return `<tr><td class="py-2 pr-3 tabular-nums text-[var(--muted-foreground)]">${toBn(e.lineNo)}</td><td class="py-2 pr-3 whitespace-nowrap">${badge}</td><td class="py-2 pr-3 whitespace-nowrap font-medium">${escapeHtml(e.type)}</td><td class="py-2 pr-3 whitespace-nowrap mono-scroll">${escapeHtml(e.ip)}</td><td class="py-2 mono-scroll break-all text-[var(--muted-foreground)] max-w-md">${escapeHtml(e.text)}</td></tr>`;
-        }).join('');
-      }
-
-      document.getElementById('log-analyze-btn').addEventListener('click', runLogAnalysis);
-      document.getElementById('log-filter-sev').addEventListener('change', renderLogEvents);
-      document.getElementById('log-filter-q').addEventListener('input', renderLogEvents);
-      document.getElementById('log-fw-format').addEventListener('change', renderLogIps);
-      document.getElementById('log-copy-bulk-btn').addEventListener('click', () => {
-        if (lastLogIps.length === 0) { showToast('কোনো IP নেই'); return; }
-        const fmt = document.getElementById('log-fw-format').value;
-        copyText(lastLogIps.map(i => fwCommand(i.ip, fmt)).join('\n'), `সব ${toBn(lastLogIps.length)}টি IP-এর ব্লক স্ক্রিপ্ট কপি হয়েছে`);
-      });
-      document.querySelectorAll('[data-sample-log]').forEach(btn => btn.addEventListener('click', () => {
-        document.getElementById('log-input').value = sampleLogs[btn.dataset.sampleLog] || ''; runLogAnalysis();
-      }));
-      document.getElementById('log-file-input').addEventListener('change', e => {
-        const file = e.target.files && e.target.files[0]; if (!file) return;
-        const reader = new FileReader();
-        reader.onload = ev => { document.getElementById('log-input').value = String(ev.target.result || ''); runLogAnalysis(); showToast(`ফাইল লোড হয়েছে: ${file.name}`); };
-        reader.readAsText(file);
-      });
-      document.getElementById('log-export-btn').addEventListener('click', () => {
-        if (lastLogEvents.length === 0) return;
-        const csv = 'Line,Severity,Type,IP,Log\n' + lastLogEvents.map(e => [e.lineNo, e.sev, csvSafe(e.type), e.ip, csvSafe(e.text)].join(',')).join('\n');
-        triggerDownload(new Blob([csv], { type: 'text/csv;charset=utf-8;' }), 'shurokkha-log-report.csv');
-        showToast('CSV রিপোর্ট ডাউনলোড হয়েছে');
-      });
-      document.getElementById('log-export-json-btn').addEventListener('click', () => {
-        if (lastLogEvents.length === 0) return;
-        triggerDownload(new Blob([JSON.stringify({ ips: lastLogIps, events: lastLogEvents }, null, 2)], { type: 'application/json' }), 'shurokkha-log-report.json');
-        showToast('JSON রিপোর্ট ডাউনলোড হয়েছে');
-      });
-
-      // ---------- Module 3: Password Strength, Bulk Generator & Code Guard ----------
-      const commonPasswords = new Set(['password', '123456', '12345678', 'qwerty', 'admin', 'admin123', 'bangladesh', 'dhaka123', 'iloveyou', 'pass1234']);
-      function formatDurationBn(sec) {
-        if (!isFinite(sec) || sec <= 0.001) return 'তাৎক্ষণিক (< ১ সেকেন্ড)';
-        if (sec < 60) return `${toBn(Math.round(sec))} সেকেন্ড`;
-        if (sec < 3600) return `${toBn(Math.round(sec / 60))} মিনিট`;
-        if (sec < 86400) return `${toBn(Math.round(sec / 3600))} ঘণ্টা`;
-        if (sec < 86400 * 365) return `${toBn(Math.round(sec / 86400))} দিন`;
-        const y = sec / (86400 * 365);
-        return y < 1e6 ? `${toBn(Math.round(y))} বছর` : 'কোটি কোটি বছর+';
-      }
-
-      async function evaluatePassword(pw) {
-        const label = document.getElementById('pw-strength-label'), bar = document.getElementById('pw-meter-bar'), shaOut = document.getElementById('pw-sha256');
-        if (!pw) {
-          label.textContent = 'কোনো পাসওয়ার্ড দেওয়া হয়নি';
-          label.style.color = 'var(--muted-foreground)';
-          bar.style.width = '0%';
-          document.getElementById('pw-entropy').textContent = '0'; document.getElementById('pw-crack-fast').textContent = '—';
-          document.getElementById('pw-crack-slow').textContent = '—'; document.getElementById('pw-checks').innerHTML = ''; shaOut.textContent = '—'; return;
-        }
-        const hasL = /[a-z]/.test(pw), hasU = /[A-Z]/.test(pw), hasN = /[0-9]/.test(pw), hasS = /[^a-zA-Z0-9]/.test(pw);
-        let pool = (hasL ? 26 : 0) + (hasU ? 26 : 0) + (hasN ? 10 : 0) + (hasS ? 33 : 0);
-        let entropy = Math.round(pool > 0 ? pw.length * Math.log2(pool) : 0);
-        const isCommon = commonPasswords.has(pw.toLowerCase()), hasRep = /(.)\1{2,}/.test(pw), hasSeq = /(0123|1234|2345|3456|4567|5678|6789|abcd|bcde|qwer|asdf|zxcv)/i.test(pw);
-        if (isCommon) entropy = Math.min(entropy, 12); if (hasRep) entropy = Math.max(0, entropy - 12); if (hasSeq) entropy = Math.max(0, entropy - 14);
-        document.getElementById('pw-entropy').textContent = String(entropy);
-        const g = Math.pow(2, Math.min(entropy, 90));
-        document.getElementById('pw-crack-fast').textContent = formatDurationBn(g / 1e10);
-        document.getElementById('pw-crack-slow').textContent = formatDurationBn(g / 100);
-        const color = entropy < 30 ? 'var(--error)' : entropy < 50 ? 'var(--warning)' : entropy < 70 ? 'var(--primary)' : 'var(--success)';
-        label.textContent = entropy < 30 ? 'খুব দুর্বল' : entropy < 50 ? 'দুর্বল' : entropy < 70 ? 'ভালো' : 'খুব শক্তিশালী';
-        label.style.color = color; bar.style.backgroundColor = color; bar.style.width = Math.max(12, Math.min(100, Math.round((entropy / 85) * 100))) + '%';
-        document.getElementById('pw-checks').innerHTML = [
-          { ok: pw.length >= 12, text: 'কমপক্ষে ১২ অক্ষর দীর্ঘ' }, { ok: hasU && hasL, text: 'বড় ও ছোট হাতের অক্ষর মিশ্রিত' },
-          { ok: hasN && hasS, text: 'সংখ্যা এবং বিশেষ চিহ্ন যুক্ত' }, { ok: !isCommon && !hasSeq && !hasRep, text: 'সহজ শব্দ বা ক্রম নেই' }
-        ].map(c => `<li class="flex items-center gap-2"><span style="color:${c.ok ? 'var(--success)' : 'var(--muted-foreground)'}; font-weight:700;">${c.ok ? '✓' : '○'}</span><span>${c.text}</span></li>`).join('');
-        try {
-          if (window.crypto && crypto.subtle) {
-            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(pw));
-            shaOut.textContent = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-          }
-        } catch (e) { shaOut.textContent = '—'; }
-      }
-      document.getElementById('pw-input').addEventListener('input', e => evaluatePassword(e.target.value));
-      document.getElementById('pw-toggle-vis').addEventListener('click', e => {
-        const inp = document.getElementById('pw-input'); inp.type = inp.type === 'password' ? 'text' : 'password';
-        e.target.textContent = inp.type === 'password' ? 'দেখান' : 'লুকান';
-      });
-
-      function secureRandInt(max) {
-        const arr = new Uint32Array(1), limit = Math.floor(0x100000000 / max) * max;
-        let v; do { crypto.getRandomValues(arr); v = arr[0]; } while (v >= limit); return v % max;
-      }
-      let genMode = 'rand';
-      const wordBank = ['shanti', 'nadi', 'pahar', 'megh', 'tara', 'akash', 'bristi', 'surjo', 'chaya', 'batas', 'jibon', 'ashar', 'bela', 'pata', 'kagoj', 'shobdo', 'kiran', 'mukto', 'dhara', 'pran', 'sapla', 'padma', 'shield', 'harbor', 'beacon', 'summit', 'forest', 'cobalt', 'river', 'planet'];
-      function buildOneSecret() {
-        if (genMode === 'phrase') {
-          const count = Number(document.getElementById('gen-words').value);
-          const words = Array.from({ length: count }, (_, i) => {
-            const w = wordBank[secureRandInt(wordBank.length)]; return i === 0 ? w[0].toUpperCase() + w.slice(1) : w;
-          });
-          return words.join('-') + (document.getElementById('gen-phrase-num').checked ? '-' + (10 + secureRandInt(90)) + '!@#$%&*'[secureRandInt(7)] : '');
-        }
-        const len = Number(document.getElementById('gen-len').value), noAmb = document.getElementById('gen-ambig').checked;
-        const sets = [];
-        if (document.getElementById('gen-upper').checked) sets.push(noAmb ? 'ABCDEFGHJKLMNPQRSTUVWXYZ' : 'ABCDEFGHIJKLMNOPQRSTUVWXYZ');
-        if (document.getElementById('gen-lower').checked) sets.push(noAmb ? 'abcdefghijkmnpqrstuvwxyz' : 'abcdefghijklmnopqrstuvwxyz');
-        if (document.getElementById('gen-num').checked) sets.push(noAmb ? '23456789' : '0123456789');
-        if (document.getElementById('gen-sym').checked) sets.push('!@#$%^&*()-_=+[]{}?');
-        if (sets.length === 0) return '';
-        const all = sets.join(''), chars = sets.map(s => s[secureRandInt(s.length)]);
-        while (chars.length < len) chars.push(all[secureRandInt(all.length)]);
-        for (let i = chars.length - 1; i > 0; i--) { const j = secureRandInt(i + 1); [chars[i], chars[j]] = [chars[j], chars[i]]; }
-        return chars.join('');
-      }
-      function generateSecret() {
-        const res = buildOneSecret();
-        if (!res) { showToast('কমপক্ষে একটি অক্ষরের ধরন নির্বাচন করুন'); return; }
-        document.getElementById('gen-output').textContent = res;
-      }
-      const genRandBtn = document.getElementById('gen-mode-rand');
-      const genPhraseBtn = document.getElementById('gen-mode-phrase');
-      function setGenMode(mode) {
-        genMode = mode;
-        const isRand = mode === 'rand';
-        document.getElementById('gen-rand-opts').classList.toggle('hidden', !isRand);
-        document.getElementById('gen-phrase-opts').classList.toggle('hidden', isRand);
-        genRandBtn.style.backgroundColor = isRand ? 'var(--primary)' : 'transparent';
-        genRandBtn.style.color = isRand ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
-        genPhraseBtn.style.backgroundColor = !isRand ? 'var(--primary)' : 'transparent';
-        genPhraseBtn.style.color = !isRand ? 'var(--primary-foreground)' : 'var(--muted-foreground)';
-        generateSecret();
-      }
-      genRandBtn.addEventListener('click', () => setGenMode('rand'));
-      genPhraseBtn.addEventListener('click', () => setGenMode('phrase'));
-      document.getElementById('gen-len').addEventListener('input', e => { document.getElementById('gen-len-val').textContent = e.target.value; generateSecret(); });
-      document.getElementById('gen-words').addEventListener('input', e => { document.getElementById('gen-words-val').textContent = e.target.value; generateSecret(); });
-      ['gen-upper', 'gen-lower', 'gen-num', 'gen-sym', 'gen-ambig', 'gen-phrase-num'].forEach(id => {
-        document.getElementById(id).addEventListener('change', generateSecret);
-      });
-      document.getElementById('gen-run-btn').addEventListener('click', generateSecret);
-      document.getElementById('gen-copy-btn').addEventListener('click', () => copyText(document.getElementById('gen-output').textContent, 'পাসওয়ার্ড কপি হয়েছে'));
-      document.getElementById('gen-test-btn').addEventListener('click', () => { const v = document.getElementById('gen-output').textContent; document.getElementById('pw-input').value = v; evaluatePassword(v); showToast('পরীক্ষকে পাঠানো হয়েছে'); });
-      document.getElementById('gen-bulk-btn').addEventListener('click', () => {
-        const list = Array.from({ length: 5 }, () => buildOneSecret()).filter(Boolean);
-        if (list.length === 0) { showToast('কমপক্ষে একটি অক্ষরের ধরন নির্বাচন করুন'); return; }
-        const wrap = document.getElementById('gen-bulk-list'); wrap.classList.remove('hidden');
-        wrap.innerHTML = list.map(p => `<div class="sub-surface rounded px-3 py-1.5 flex items-center justify-between gap-2"><span class="mono-scroll break-all">${escapeHtml(p)}</span><button type="button" data-cp="${escapeHtml(p)}" class="btn-secondary rounded px-2 py-0.5 text-xs shrink-0">কপি</button></div>`).join('');
-        wrap.querySelectorAll('[data-cp]').forEach(b => b.addEventListener('click', () => copyText(b.dataset.cp, 'কপি হয়েছে')));
-      });
-
-      const codeRules = [
-        { sev: 'critical', title: 'Hardcoded Secret / API Key সন্দেহ', fix: 'কোডে গোপন কী না রেখে .env বা Secret Manager ব্যবহার করুন।', re: /(api[_-]?key|secret|password|auth[_-]?token|private[_-]?key)\s*[:=]\s*['"`][A-Za-z0-9_\-\/+]{10,}['"`]/i },
-        { sev: 'critical', title: 'SQL Injection ঝুঁকি', fix: 'Parameterized Query বা Prepared Statement ব্যবহার করুন।', re: /(SELECT|INSERT|UPDATE|DELETE)[\s\S]{0,60}(\+|\$\{).*?(req\.|params|query|body|input|user)/i },
-        { sev: 'high', title: 'DOM XSS / Code Injection ঝুঁকি', fix: 'textContent ব্যবহার করুন; eval() ও innerHTML পরিহার করুন।', re: /(\.innerHTML\s*=|document\.write\s*\(|\beval\s*\(|dangerouslySetInnerHTML)/i },
-        { sev: 'high', title: 'দুর্বল হ্যাশিং (MD5 / SHA1)', fix: 'Argon2id, bcrypt বা scrypt ব্যবহার করুন।', re: /(md5\(|sha1\(|createHash\(['"](md5|sha1)['"]\))/i },
-        { sev: 'medium', title: 'অনিরাপদ CORS (*)', fix: 'নির্দিষ্ট বিশ্বস্ত ডোমেইন উল্লেখ করুন।', re: /(origin\s*:\s*['"]\*['"]|Access-Control-Allow-Origin\s*[:=]\s*['"]?\*)/i },
-        { sev: 'medium', title: 'Debug মোড চালু', fix: 'প্রোডাকশনে DEBUG=false করুন।', re: /(DEBUG\s*=\s*(true|1|True)|app\.run\([^)]*debug\s*=\s*True)/ },
-        { sev: 'medium', title: 'এনক্রিপশনবিহীন HTTP এন্ডপয়েন্ট', fix: 'সর্বদা HTTPS ব্যবহার করুন।', re: /http:\/\/(?!localhost|127\.0\.0\.1)[a-zA-Z0-9.-]+/i }
-      ];
-      document.getElementById('code-sample-btn').addEventListener('click', () => {
-        document.getElementById('code-input').value = 'const API_KEY = "sk_live_EXAMPLE_DUMMY_KEY_123456";\nconst DEBUG = true;\nconst url = "http://api.example.com/pay";\nel.innerHTML = userInput;';
-      });
-      document.getElementById('code-scan-btn').addEventListener('click', () => {
-        const code = document.getElementById('code-input').value, out = document.getElementById('code-results');
-        if (!code.trim()) { showToast('কোড বা কনফিগ পেস্ট করুন'); return; }
-        out.classList.remove('hidden');
-        const findings = codeRules.filter(r => r.re.test(code));
-        out.innerHTML = findings.length === 0
-          ? '<div class="sub-surface rounded-lg p-3.5 text-xs"><span class="badge-safe px-2 py-0.5 rounded-full mr-2">ভালো</span>কোনো পরিচিত দুর্বলতা শনাক্ত হয়নি।</div>'
-          : `<div class="text-xs font-semibold">মোট ${toBn(findings.length)}টি সম্ভাব্য দুর্বলতা পাওয়া গেছে:</div>` + findings.map(f => {
-              const cls = f.sev === 'critical' ? 'badge-danger' : f.sev === 'high' ? 'badge-warn' : 'badge-info';
-              return `<div class="sub-surface rounded-lg p-3 space-y-1 text-xs"><div class="flex items-center gap-2"><span class="${cls} px-2 py-0.5 rounded-full">${f.sev === 'critical' ? 'ক্রিটিক্যাল' : f.sev === 'high' ? 'উচ্চ' : 'মাঝারি'}</span><span class="font-semibold">${escapeHtml(f.title)}</span></div><p class="text-[var(--muted-foreground)]">সমাধান: ${escapeHtml(f.fix)}</p></div>`;
-            }).join('');
-      });
-
-      // ---------- Module 4: Checklist & Quiz ----------
-      const checklistData = [
-        'প্রধান ইমেইলে Authenticator অ্যাপ দিয়ে 2FA চালু আছে', 'বিকাশ/নগদ/রকেট পিন ও OTP কখনো কারো সাথে শেয়ার করি না',
-        'প্রতিটি গুরুত্বপূর্ণ অ্যাকাউন্টে আলাদা ও শক্তিশালী পাসওয়ার্ড ব্যবহার করি', 'পাসওয়ার্ড মনে রাখতে বিশ্বস্ত পাসওয়ার্ড ম্যানেজার ব্যবহার করি',
-        'ফোন ও কম্পিউটারের সফটওয়্যার নিয়মিত আপডেট রাখি', 'সন্দেহজনক লিংকে ক্লিক করার আগে ডোমেইনের বানান যাচাই করি',
-        'পাবলিক Wi-Fi তে ব্যাংকিং/গুরুত্বপূর্ণ লগইন এড়িয়ে চলি', 'ক্র্যাকড সফটওয়্যার বা অজানা APK ফাইল ইনস্টল করি না',
-        'সোশ্যাল মিডিয়া অ্যাকাউন্টের লগইন অ্যালার্ট ও ডিভাইস লিস্ট দেখি', 'গুরুত্বপূর্ণ ফাইল ও ছবির অফলাইন/এনক্রিপ্টেড ব্যাকআপ রাখি',
-        'ডেভেলপমেন্ট প্রজেক্টে Secret/API Key সরাসরি GitHub-এ পুশ করি না', 'বড় কোনো লেনদেনের আগে প্রাপককে ফোনে সরাসরি নিশ্চিত করি'
-      ];
-      let checkedState = storageGet('shurokkha_checklist_v1', {});
-      function renderChecklist() {
-        let done = 0;
-        const container = document.getElementById('checklist-items');
-        container.innerHTML = checklistData.map((lbl, i) => {
-          const c = !!checkedState[i]; if (c) done++;
-          return `<label class="flex items-start gap-2.5 sub-surface rounded-lg px-3 py-2 cursor-pointer"><input type="checkbox" data-cl-idx="${i}" ${c ? 'checked' : ''} class="mt-0.5 accent-[var(--primary)] shrink-0" /><span class="${c ? 'line-through text-[var(--muted-foreground)]' : ''}">${escapeHtml(lbl)}</span></label>`;
-        }).join('');
-        const pct = Math.round((done / checklistData.length) * 100);
-        ['header-score-val', 'ov-checklist-pct', 'cl-pct-text'].forEach(id => document.getElementById(id).textContent = toBn(pct) + '%');
-        ['ov-checklist-bar', 'cl-bar'].forEach(id => document.getElementById(id).style.width = pct + '%');
-        document.getElementById('ov-checklist-done').textContent = toBn(done);
-        container.querySelectorAll('[data-cl-idx]').forEach(cb => cb.addEventListener('change', () => { checkedState[cb.dataset.clIdx] = cb.checked; storageSet('shurokkha_checklist_v1', checkedState); renderChecklist(); }));
-      }
-      document.getElementById('checklist-reset-btn').addEventListener('click', () => { checkedState = {}; storageSet('shurokkha_checklist_v1', {}); renderChecklist(); showToast('চেকলিস্ট রিসেট হয়েছে'); });
-
-      const quizData = [
-        { channel: 'SMS বার্তা', prompt: '“আপনার নগদ অ্যাকাউন্ট আজই বন্ধ হবে। চালু রাখতে এখনই পিন ও OTP পাঠান।”', isScam: true, explain: 'কোনো প্রতিষ্ঠান কখনোই PIN বা OTP চায় না।' },
-        { channel: 'ইমেইল: security@google.com', prompt: 'নিজে লগইন করার পর নতুন ডিভাইস সাইন-ইন সতর্কবার্তা এলো (পাসওয়ার্ড চাওয়া হয়নি)।', isScam: false, explain: 'অফিশিয়াল ডোমেইন থেকে স্বাভাবিক সতর্কবার্তা।' },
-        { channel: 'লিংক: https://www.faceb00k-verify.xyz/appeal', prompt: 'মেসেঞ্জারে পেজ ডিলিট হওয়ার ভয় দেখিয়ে লগইন করতে বলা হয়েছে।', isScam: true, explain: 'Typosquatting ("00") ও .xyz এক্সটেনশন।' },
-        { channel: 'ফোন কল', prompt: 'অ্যাপে ব্যালেন্স না বাড়তেই বলল “ভুল করে ৫,০০০ টাকা গেছে, ফেরত দিন”।', isScam: true, explain: 'ভুয়া SMS প্রতারণা।' },
-        { channel: 'অফিশিয়াল ওয়েবসাইট: bkash.com', prompt: 'নিজে ব্রাউজারে লিখে চার্জ চার্ট দেখলেন।', isScam: false, explain: 'অফিশিয়াল ডোমেইনে নিজে যাওয়া নিরাপদ।' },
-        { channel: 'WhatsApp মেসেজ', prompt: 'লটারিতে ১ লক্ষ টাকা জিতেছেন, তুলতে ৫০০ টাকা চার্জ পাঠান।', isScam: true, explain: 'অগ্রিম ফি চাওয়া লটারি সবসময় প্রতারণা।' },
-        { channel: 'Authenticator অ্যাপ', prompt: 'অজানা 2FA অনুরোধ Deny করে পাসওয়ার্ড বদলালেন।', isScam: false, explain: 'সঠিক ও নিরাপদ পদক্ষেপ।' },
-        { channel: 'ডাউনলোড সাইট', prompt: 'ফ্রি ক্র্যাক নিতে অ্যান্টিভাইরাস বন্ধ করে setup.exe চালান।', isScam: true, explain: 'ম্যালওয়্যার/র‍্যানসমওয়্যারের বড় ঝুঁকি।' }
-      ];
-      let quizIdx = 0, quizScore = 0, quizAnswered = false;
-      function renderQuiz() {
-        const done = quizIdx >= quizData.length;
-        document.getElementById('quiz-stage').classList.toggle('hidden', done);
-        document.getElementById('quiz-done').classList.toggle('hidden', !done);
-        if (done) {
-          document.getElementById('quiz-progress').textContent = 'সম্পন্ন';
-          document.getElementById('quiz-final-score').textContent = `${toBn(quizScore)} / ${toBn(quizData.length)}`;
-          document.getElementById('quiz-final-msg').textContent = quizScore >= 7 ? 'দারুণ! আপনার সাইবার সচেতনতা খুব ভালো।' : 'ভালো চেষ্টা! ভুল হওয়া প্রশ্নগুলো মনে রাখুন।';
-          return;
-        }
-        quizAnswered = false;
-        const item = quizData[quizIdx];
-        document.getElementById('quiz-progress').textContent = `${toBn(quizIdx + 1)} / ${toBn(quizData.length)}`;
-        document.getElementById('quiz-channel').textContent = item.channel;
-        document.getElementById('quiz-prompt').textContent = item.prompt;
-        document.getElementById('quiz-feedback').classList.add('hidden');
-        document.getElementById('quiz-next-btn').classList.add('hidden');
-        document.getElementById('quiz-btn-safe').disabled = false;
-        document.getElementById('quiz-btn-scam').disabled = false;
-      }
-      function answerQuiz(userSaidScam) {
-        if (quizAnswered) return; quizAnswered = true;
-        const item = quizData[quizIdx], ok = userSaidScam === item.isScam; if (ok) quizScore++;
-        const fb = document.getElementById('quiz-feedback');
-        fb.className = `rounded-lg p-3.5 text-xs space-y-1.5 ${ok ? 'badge-safe' : 'badge-danger'}`;
-        fb.innerHTML = `<div class="font-semibold">${ok ? 'সঠিক উত্তর!' : 'ভুল উত্তর'} — এটি ${item.isScam ? 'প্রতারণা / হুমকি' : 'নিরাপদ'}।</div><div>${escapeHtml(item.explain)}</div>`;
-        fb.classList.remove('hidden');
-        document.getElementById('quiz-btn-safe').disabled = true; document.getElementById('quiz-btn-scam').disabled = true;
-        const nxt = document.getElementById('quiz-next-btn'); nxt.classList.remove('hidden');
-        nxt.textContent = quizIdx === quizData.length - 1 ? 'ফলাফল দেখুন' : 'পরবর্তী প্রশ্ন →';
-      }
-      document.getElementById('quiz-btn-safe').addEventListener('click', () => answerQuiz(false));
-      document.getElementById('quiz-btn-scam').addEventListener('click', () => answerQuiz(true));
-      document.getElementById('quiz-next-btn').addEventListener('click', () => { quizIdx++; renderQuiz(); });
-      document.getElementById('quiz-restart-btn').addEventListener('click', () => { quizIdx = 0; quizScore = 0; renderQuiz(); });
-
-      // Init
-      generateSecret();
-      renderPhishHistory();
-      renderChecklist();
-      renderQuiz();
-    })();
-  </script>
+  let csvRows = [];
+  document.getElementById("analyzeLogBtn").addEventListener("click", () => {
+    const lines = document.getElementById("logInput").value.split("\n").filter(Boolean), cnt = {}; let t = 0;
+    lines.forEach(l => { if (/failed password/i.test(l)) { t++; const m = l.match(/from\s+([\d.]+)/i); if (m) cnt[m[1]] = (cnt[m[1]] || 0) + 1; } });
+    const list = document.getElementById("logList"); list.textContent = ""; document.getElementById("logResult").style.display = "block"; document.getElementById("logSummary").textContent = "মোট ব্যর্থ লগইন: " + t; csvRows = [["IP", "Count", "Rule"]];
+    Object.entries(cnt).forEach(([ip, c]) => { const r = "sudo ufw deny from " + ip; csvRows.push([ip, c, r]); const li = document.createElement("li"); li.textContent = `${ip} (${c}) → ${r}`; list.appendChild(li); });
+  });
+  document.getElementById("exportCsvBtn").addEventListener("click", () => { if (csvRows.length <= 1) return; const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csvRows.map(r => r.join(",")).join("\n")], { type: "text/csv" })); a.download = "shurokkha-log.csv"; a.click(); });
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("service-worker.js").catch(() => {});
+</script>
 </body>
 </html>
+const CACHE_NAME = "shurokkha-shield-pro-v1";
+const ASSETS = ["./", "./index.html", "./manifest.json"];
 
+self.addEventListener("install", (e) => {
+  e.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
+});
+
+self.addEventListener("fetch", (e) => {
+  e.respondWith(
+    caches.match(e.request).then((res) => res || fetch(e.request))
+  );
+});
+import os
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel
+
+app = FastAPI(title="Shurokkha Shield Enterprise API")
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["https://marufdigitalworld-ai.github.io"],
+    allow_methods=["POST"],
+    allow_headers=["Content-Type"],
+)
+
+class ScanRequest(BaseModel):
+    url: str
+
+@app.post("/api/scan-url")
+def scan_url(req: ScanRequest):
+    if not req.url.startswith(("http://", "https://")):
+        raise HTTPException(status_code=400, detail="Invalid URL scheme")
+    vt_key = os.getenv("VIRUSTOTAL_API_KEY")
+    return {"status": "ready", "url": req.url, "vt_configured": bool(vt_key)}
